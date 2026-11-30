@@ -1,0 +1,36 @@
+Worker recorded its cwd after launch: {run-worktree}/.fm-scratch/v/pool/.treehouse/demo-62c7e0/1/demo
+$ bin/fm-lab-home.sh create {run-worktree}/.fm-scratch/v/pool/.treehouse/demo-62c7e0/1/demo/.fm-scratch/arbitrary\ name/lab
+{run-worktree}/.fm-scratch/v/pool/.treehouse/demo-62c7e0/1/demo/.fm-scratch/arbitrary name/lab
+$ git init -q {run-worktree}/.fm-scratch/v/pool/.treehouse/demo-62c7e0/1/demo/.fm-scratch/nested-repo
+$ git -C {run-worktree}/.fm-scratch/v/pool/.treehouse/demo-62c7e0/1/demo check-ignore -v -- .fm-scratch/arbitrary\ name/lab/.fm-lab-home .fm-scratch/nested-repo/result.bin
+{run-worktree}/.fm-scratch/v/lab/projects/demo/.git/info/exclude:7:/.fm-scratch/	.fm-scratch/arbitrary name/lab/.fm-lab-home
+{run-worktree}/.fm-scratch/v/lab/projects/demo/.git/info/exclude:7:/.fm-scratch/	.fm-scratch/nested-repo/result.bin
+$ git status --porcelain --untracked-files=all
+?? src/.fm-scratch/keep.txt
+$ git -C {run-worktree}/.fm-scratch/v/pool/.treehouse/demo-62c7e0/1/demo add -A
+$ git diff --cached --name-only
+src/.fm-scratch/keep.txt
+$ bin/fm-brief.sh lab-scout-a2 demo --scout
+scaffolded: {run-worktree}/.fm-scratch/v/lab/data/lab-scout-a2/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})
+$ bin/fm-spawn.sh lab-scout-a2 {run-worktree}/.fm-scratch/v/lab/projects/demo --scout --backend tmux bash\ {run-worktree}/.fm-scratch/v/worker.sh
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.fm-scratch/v/lab
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+spawned lab-scout-a2 harness=bash kind=scout window=scratch:fm-lab-scout-a2 worktree={run-worktree}/.fm-scratch/v/pool/.treehouse/demo-62c7e0/2/demo
+Worker recorded its cwd after launch: {run-worktree}/.fm-scratch/v/pool/.treehouse/demo-62c7e0/2/demo
+$ bin/fm-lab-home.sh create {run-worktree}/.fm-scratch/v/pool/.treehouse/demo-62c7e0/2/demo/.fm-scratch/arbitrary\ name/lab
+{run-worktree}/.fm-scratch/v/pool/.treehouse/demo-62c7e0/2/demo/.fm-scratch/arbitrary name/lab
+$ git init -q {run-worktree}/.fm-scratch/v/pool/.treehouse/demo-62c7e0/2/demo/.fm-scratch/nested-repo
+$ git -C {run-worktree}/.fm-scratch/v/pool/.treehouse/demo-62c7e0/2/demo check-ignore -v -- .fm-scratch/arbitrary\ name/lab/.fm-lab-home .fm-scratch/nested-repo/result.bin
+{run-worktree}/.fm-scratch/v/lab/projects/demo/.git/info/exclude:7:/.fm-scratch/	.fm-scratch/arbitrary name/lab/.fm-lab-home
+{run-worktree}/.fm-scratch/v/lab/projects/demo/.git/info/exclude:7:/.fm-scratch/	.fm-scratch/nested-repo/result.bin
+$ git status --porcelain --untracked-files=all
+?? src/.fm-scratch/keep.txt
+$ git -C {run-worktree}/.fm-scratch/v/pool/.treehouse/demo-62c7e0/2/demo add -A
+$ git diff --cached --name-only
+src/.fm-scratch/keep.txt

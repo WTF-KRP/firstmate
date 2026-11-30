@@ -1,0 +1,86 @@
+$ git init -q -b main {run-worktree}/.fm-scratch/v/lab/projects/tracked
+$ git -C {run-worktree}/.fm-scratch/v/lab/projects/tracked add -A
+$ git -C {run-worktree}/.fm-scratch/v/lab/projects/tracked commit -qm seed
+$ git clone -q --bare {run-worktree}/.fm-scratch/v/lab/projects/tracked {run-worktree}/.fm-scratch/v/tracked-origin.git
+$ git -C {run-worktree}/.fm-scratch/v/lab/projects/tracked remote add origin {run-worktree}/.fm-scratch/v/tracked-origin.git
+$ git -C {run-worktree}/.fm-scratch/v/lab/projects/tracked fetch -q origin
+$ git -C {run-worktree}/.fm-scratch/v/lab/projects/tracked remote set-head origin main
+$ bin/fm-brief.sh lab-collision-tracked-a2 tracked --mode local-only
+scaffolded: {run-worktree}/.fm-scratch/v/lab/data/lab-collision-tracked-a2/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+$ bin/fm-spawn.sh lab-collision-tracked-a2 {run-worktree}/.fm-scratch/v/lab/projects/tracked --mode local-only --yolo off --backend tmux bash\ {run-worktree}/.fm-scratch/v/worker.sh
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.fm-scratch/v/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+notice: lab-collision-tracked-a2 ships mode=local-only while the standing posture for tracked is no-mistakes - less rigor than the captain's standing posture; proceed only on a current explicit captain instruction or an intake judgment you can state
+error: {run-worktree}/.fm-scratch/v/pool/.treehouse/tracked-78bd3c/1/tracked/.fm-scratch is tracked, linked or not a directory; refusing to reserve worker scratch
+Spawn exit for tracked: 1
+error: {run-worktree}/.fm-scratch/v/pool/.treehouse/tracked-78bd3c/1/tracked/.fm-scratch is tracked, linked or not a directory; refusing to reserve worker scratch
+fm-lab-collision-tracked-a2
+Refused spawn left its window behind
+Collision assertion exit for tracked: 1
+$ git init -q -b main {run-worktree}/.fm-scratch/v/lab/projects/linked
+$ git -C {run-worktree}/.fm-scratch/v/lab/projects/linked add -A
+$ git -C {run-worktree}/.fm-scratch/v/lab/projects/linked commit -qm seed
+$ git clone -q --bare {run-worktree}/.fm-scratch/v/lab/projects/linked {run-worktree}/.fm-scratch/v/linked-origin.git
+$ git -C {run-worktree}/.fm-scratch/v/lab/projects/linked remote add origin {run-worktree}/.fm-scratch/v/linked-origin.git
+$ git -C {run-worktree}/.fm-scratch/v/lab/projects/linked fetch -q origin
+$ git -C {run-worktree}/.fm-scratch/v/lab/projects/linked remote set-head origin main
+$ bin/fm-brief.sh lab-collision-linked-a2 linked --mode local-only
+scaffolded: {run-worktree}/.fm-scratch/v/lab/data/lab-collision-linked-a2/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+🌳 Setting up worktree...
+🌳 Leased worktree at {run-worktree}/.fm-scratch/v/pool/.treehouse/linked-1a5940/1/linked. Run 'treehouse return {run-worktree}/.fm-scratch/v/pool/.treehouse/linked-1a5940/1/linked' to release it.
+Prewarmed slot: {run-worktree}/.fm-scratch/v/pool/.treehouse/linked-1a5940/1/linked
+$ treehouse return {run-worktree}/.fm-scratch/v/pool/.treehouse/linked-1a5940/1/linked
+🌳 Worktree returned to pool.
+$ bin/fm-spawn.sh lab-collision-linked-a2 {run-worktree}/.fm-scratch/v/lab/projects/linked --mode local-only --yolo off --backend tmux bash\ {run-worktree}/.fm-scratch/v/worker.sh
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.fm-scratch/v/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+notice: lab-collision-linked-a2 ships mode=local-only while the standing posture for linked is no-mistakes - less rigor than the captain's standing posture; proceed only on a current explicit captain instruction or an intake judgment you can state
+error: {run-worktree}/.fm-scratch/v/pool/.treehouse/linked-1a5940/1/linked/.fm-scratch is tracked, linked or not a directory; refusing to reserve worker scratch
+Spawn exit for linked: 1
+error: {run-worktree}/.fm-scratch/v/pool/.treehouse/linked-1a5940/1/linked/.fm-scratch is tracked, linked or not a directory; refusing to reserve worker scratch
+fm-lab-collision-linked-a2
+Refused spawn left its window behind
+Collision assertion exit for linked: 1
+$ git init -q -b main {run-worktree}/.fm-scratch/v/lab/projects/file
+$ git -C {run-worktree}/.fm-scratch/v/lab/projects/file add -A
+$ git -C {run-worktree}/.fm-scratch/v/lab/projects/file commit -qm seed
+$ git clone -q --bare {run-worktree}/.fm-scratch/v/lab/projects/file {run-worktree}/.fm-scratch/v/file-origin.git
+$ git -C {run-worktree}/.fm-scratch/v/lab/projects/file remote add origin {run-worktree}/.fm-scratch/v/file-origin.git
+$ git -C {run-worktree}/.fm-scratch/v/lab/projects/file fetch -q origin
+$ git -C {run-worktree}/.fm-scratch/v/lab/projects/file remote set-head origin main
+$ bin/fm-brief.sh lab-collision-file-a2 file --mode local-only
+scaffolded: {run-worktree}/.fm-scratch/v/lab/data/lab-collision-file-a2/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+🌳 Setting up worktree...
+🌳 Leased worktree at {run-worktree}/.fm-scratch/v/pool/.treehouse/file-1dd360/1/file. Run 'treehouse return {run-worktree}/.fm-scratch/v/pool/.treehouse/file-1dd360/1/file' to release it.
+Prewarmed slot: {run-worktree}/.fm-scratch/v/pool/.treehouse/file-1dd360/1/file
+$ treehouse return {run-worktree}/.fm-scratch/v/pool/.treehouse/file-1dd360/1/file
+🌳 Worktree returned to pool.
+$ bin/fm-spawn.sh lab-collision-file-a2 {run-worktree}/.fm-scratch/v/lab/projects/file --mode local-only --yolo off --backend tmux bash\ {run-worktree}/.fm-scratch/v/worker.sh
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.fm-scratch/v/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+notice: lab-collision-file-a2 ships mode=local-only while the standing posture for file is no-mistakes - less rigor than the captain's standing posture; proceed only on a current explicit captain instruction or an intake judgment you can state
+error: {run-worktree}/.fm-scratch/v/pool/.treehouse/file-1dd360/1/file/.fm-scratch is tracked, linked or not a directory; refusing to reserve worker scratch
+Spawn exit for file: 1
+error: {run-worktree}/.fm-scratch/v/pool/.treehouse/file-1dd360/1/file/.fm-scratch is tracked, linked or not a directory; refusing to reserve worker scratch
+fm-lab-collision-file-a2
+Refused spawn left its window behind
+Collision assertion exit for file: 1
+$ git init -q -b main {run-worktree}/.fm-scratch/v/lab/projects/unignored
+$ git -C {run-worktree}/.fm-scratch/v/lab/projects/unignored add -A
+$ git -C {run-worktree}/.fm-scratch/v/lab/projects/unignored commit -qm seed
+$ git clone -q --bare {run-worktree}/.fm-scratch/v/lab/projects/unignored {run-worktree}/.fm-scratch/v/unignored-origin.git
+$ git -C {run-worktree}/.fm-scratch/v/lab/projects/unignored remote add origin {run-worktree}/.fm-scratch/v/unignored-origin.git
+$ git -C {run-worktree}/.fm-scratch/v/lab/projects/unignored fetch -q origin
+$ git -C {run-worktree}/.fm-scratch/v/lab/projects/unignored remote set-head origin main
+$ bin/fm-brief.sh lab-collision-unignored-a2 unignored --mode local-only
+scaffolded: {run-worktree}/.fm-scratch/v/lab/data/lab-collision-unignored-a2/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+$ bin/fm-spawn.sh lab-collision-unignored-a2 {run-worktree}/.fm-scratch/v/lab/projects/unignored --mode local-only --yolo off --backend tmux bash\ {run-worktree}/.fm-scratch/v/worker.sh
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.fm-scratch/v/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+notice: lab-collision-unignored-a2 ships mode=local-only while the standing posture for unignored is no-mistakes - less rigor than the captain's standing posture; proceed only on a current explicit captain instruction or an intake judgment you can state
+error: cannot create and Git-exclude {run-worktree}/.fm-scratch/v/pool/.treehouse/unignored-677650/1/unignored/.fm-scratch; refusing to launch with visible worker scratch
+Spawn exit for unignored: 1
+error: cannot create and Git-exclude {run-worktree}/.fm-scratch/v/pool/.treehouse/unignored-677650/1/unignored/.fm-scratch; refusing to launch with visible worker scratch
+fm-lab-collision-unignored-a2
+Refused spawn left its window behind
+Collision assertion exit for unignored: 1

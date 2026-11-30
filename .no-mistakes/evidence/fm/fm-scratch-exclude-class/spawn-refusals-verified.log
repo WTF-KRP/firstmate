@@ -1,0 +1,52 @@
+$ tmux -S {run-worktree}/.fm-scratch/v/s kill-window -t scratch:fm-lab-collision-tracked-a2
+$ bin/fm-spawn.sh lab-collision-tracked-a2 {run-worktree}/.fm-scratch/v/lab/projects/tracked --mode local-only --yolo off --backend tmux bash\ {run-worktree}/.fm-scratch/v/worker.sh
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.fm-scratch/v/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+notice: lab-collision-tracked-a2 ships mode=local-only while the standing posture for tracked is no-mistakes - less rigor than the captain's standing posture; proceed only on a current explicit captain instruction or an intake judgment you can state
+error: {run-worktree}/.fm-scratch/v/pool/.treehouse/tracked-78bd3c/1/tracked/.fm-scratch is tracked, linked or not a directory; refusing to reserve worker scratch
+Spawn exit for tracked: 1
+error: {run-worktree}/.fm-scratch/v/pool/.treehouse/tracked-78bd3c/1/tracked/.fm-scratch is tracked, linked or not a directory; refusing to reserve worker scratch
+$ cat {run-worktree}/.fm-scratch/v/pool/.treehouse/tracked-78bd3c/1/tracked/.fm-scratch/keep.txt
+tracked project data
+Task record and worker launch marker absent. Collision input preserved. tmux left the pre-launch shell available for inspection.
+$ tmux -S {run-worktree}/.fm-scratch/v/s kill-window -t scratch:fm-lab-collision-tracked-a2
+Collision assertion exit for tracked: 0
+$ tmux -S {run-worktree}/.fm-scratch/v/s kill-window -t scratch:fm-lab-collision-linked-a2
+$ bin/fm-spawn.sh lab-collision-linked-a2 {run-worktree}/.fm-scratch/v/lab/projects/linked --mode local-only --yolo off --backend tmux bash\ {run-worktree}/.fm-scratch/v/worker.sh
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.fm-scratch/v/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+notice: lab-collision-linked-a2 ships mode=local-only while the standing posture for linked is no-mistakes - less rigor than the captain's standing posture; proceed only on a current explicit captain instruction or an intake judgment you can state
+error: {run-worktree}/.fm-scratch/v/pool/.treehouse/linked-1a5940/1/linked/.fm-scratch is tracked, linked or not a directory; refusing to reserve worker scratch
+Spawn exit for linked: 1
+error: {run-worktree}/.fm-scratch/v/pool/.treehouse/linked-1a5940/1/linked/.fm-scratch is tracked, linked or not a directory; refusing to reserve worker scratch
+$ ls -ld {run-worktree}/.fm-scratch/v/pool/.treehouse/linked-1a5940/1/linked/.fm-scratch
+lrwxr-xr-x@ 1 daddy  staff  104 Nov 30 08:23 {run-worktree}/.fm-scratch/v/pool/.treehouse/linked-1a5940/1/linked/.fm-scratch -> {run-worktree}/.fm-scratch/v/symlink-target
+Task record and worker launch marker absent. Collision input preserved. tmux left the pre-launch shell available for inspection.
+$ tmux -S {run-worktree}/.fm-scratch/v/s kill-window -t scratch:fm-lab-collision-linked-a2
+Collision assertion exit for linked: 0
+$ tmux -S {run-worktree}/.fm-scratch/v/s kill-window -t scratch:fm-lab-collision-file-a2
+$ bin/fm-spawn.sh lab-collision-file-a2 {run-worktree}/.fm-scratch/v/lab/projects/file --mode local-only --yolo off --backend tmux bash\ {run-worktree}/.fm-scratch/v/worker.sh
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.fm-scratch/v/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+notice: lab-collision-file-a2 ships mode=local-only while the standing posture for file is no-mistakes - less rigor than the captain's standing posture; proceed only on a current explicit captain instruction or an intake judgment you can state
+error: {run-worktree}/.fm-scratch/v/pool/.treehouse/file-1dd360/1/file/.fm-scratch is tracked, linked or not a directory; refusing to reserve worker scratch
+Spawn exit for file: 1
+error: {run-worktree}/.fm-scratch/v/pool/.treehouse/file-1dd360/1/file/.fm-scratch is tracked, linked or not a directory; refusing to reserve worker scratch
+$ cat {run-worktree}/.fm-scratch/v/pool/.treehouse/file-1dd360/1/file/.fm-scratch
+ordinary project file
+Task record and worker launch marker absent. Collision input preserved. tmux left the pre-launch shell available for inspection.
+$ tmux -S {run-worktree}/.fm-scratch/v/s kill-window -t scratch:fm-lab-collision-file-a2
+Collision assertion exit for file: 0
+$ tmux -S {run-worktree}/.fm-scratch/v/s kill-window -t scratch:fm-lab-collision-unignored-a2
+$ bin/fm-spawn.sh lab-collision-unignored-a2 {run-worktree}/.fm-scratch/v/lab/projects/unignored --mode local-only --yolo off --backend tmux bash\ {run-worktree}/.fm-scratch/v/worker.sh
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.fm-scratch/v/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+notice: lab-collision-unignored-a2 ships mode=local-only while the standing posture for unignored is no-mistakes - less rigor than the captain's standing posture; proceed only on a current explicit captain instruction or an intake judgment you can state
+error: cannot create and Git-exclude {run-worktree}/.fm-scratch/v/pool/.treehouse/unignored-677650/1/unignored/.fm-scratch; refusing to launch with visible worker scratch
+Spawn exit for unignored: 1
+error: cannot create and Git-exclude {run-worktree}/.fm-scratch/v/pool/.treehouse/unignored-677650/1/unignored/.fm-scratch; refusing to launch with visible worker scratch
+$ cat {run-worktree}/.fm-scratch/v/pool/.treehouse/unignored-677650/1/unignored/.gitignore
+!/.fm-scratch/
+Task record and worker launch marker absent. Collision input preserved. tmux left the pre-launch shell available for inspection.
+$ tmux -S {run-worktree}/.fm-scratch/v/s kill-window -t scratch:fm-lab-collision-unignored-a2
+Collision assertion exit for unignored: 0

@@ -1,0 +1,20 @@
+
+Fresh ship brief
+   Keep all disposable scratch, lab homes and test output in the worktree's `.fm-scratch/` directory, which Firstmate creates and excludes from Git, or in the system temporary directory.
+Keep deliverable files outside that scratch root; scratch is removed during teardown and must never be force-added to Git.
+
+Fresh scout brief
+2. Keep all disposable scratch, lab homes and test output in the worktree's `.fm-scratch/` directory, which Firstmate creates and excludes from Git, or in the system temporary directory.
+Keep deliverable files outside that scratch root; scratch is removed during teardown and must never be force-added to Git.
+$ bin/fm-promote.sh lab-scout-a2 --mode local-only --yolo off
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+warn: no registry at {run-worktree}/.fm-scratch/v/lab/data/projects.md; defaulting demo to no-mistakes off
+warn: no registry at {run-worktree}/.fm-scratch/v/lab/data/projects.md; defaulting demo to no-mistakes off
+promoted lab-scout-a2 to ship mode=local-only yolo=off (teardown protection restored)
+wrote ship instructions for mode=local-only: {run-worktree}/.fm-scratch/v/lab/data/lab-scout-a2/ship-instructions.md
+next: FM_HOME={run-worktree}/.fm-scratch/v/lab bin/fm-send.sh fm-lab-scout-a2 "$(cat {run-worktree}/.fm-scratch/v/lab/data/lab-scout-a2/ship-instructions.md)"
+
+Promoted ship instructions
+Keep all disposable scratch, lab homes and test output in the worktree's `.fm-scratch/` directory, which Firstmate creates and excludes from Git, or in the system temporary directory.
+Keep deliverable files outside that scratch root; scratch is removed during teardown and must never be force-added to Git.
+kind=ship

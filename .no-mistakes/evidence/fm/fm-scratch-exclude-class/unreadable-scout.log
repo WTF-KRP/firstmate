@@ -1,0 +1,12 @@
+$ bin/fm-brief.sh lab-unreadable-scout-a3 demo --scout
+scaffolded: {run-worktree}/.fm-scratch/v/lab/data/lab-unreadable-scout-a3/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})
+$ bin/fm-spawn.sh lab-unreadable-scout-a3 {run-worktree}/.fm-scratch/v/lab/projects/demo --scout --backend tmux bash\ {run-worktree}/.fm-scratch/v/worker.sh
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.fm-scratch/v/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+spawned lab-unreadable-scout-a3 harness=bash kind=scout window=scratch:fm-lab-unreadable-scout-a3 worktree={run-worktree}/.fm-scratch/v/pool/.treehouse/demo-62c7e0/1/demo
+$ bin/fm-captain-hold.sh complete lab-unreadable-scout-a3 --none
+complete: lab-unreadable-scout-a3 captain-call inventory reviewed
+Worker recorded its cwd after launch: {run-worktree}/.fm-scratch/v/pool/.treehouse/demo-62c7e0/1/demo
+$ git -C {run-worktree}/.fm-scratch/v/pool/.treehouse/demo-62c7e0/1/demo rev-parse --is-inside-work-tree
+fatal: gitfile does not point to a valid repository: {run-worktree}/.fm-scratch/v/pool/.treehouse/demo-62c7e0/1/demo/.git
+.fm-scratch/v/driver.sh: line 294: flags[@]: unbound variable

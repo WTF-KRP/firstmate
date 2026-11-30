@@ -1,0 +1,23 @@
+Current candidate: $ git rev-parse HEAD
+fa67bdbcb8fd19d549f53acf0e497df5e788c7d6
+$ env GIT_INDEX_FILE={run-worktree}/.fm-scratch/v/current-gate.index git read-tree HEAD
+$ env GIT_INDEX_FILE={run-worktree}/.fm-scratch/v/current-gate.index git add -A
+$ GIT_INDEX_FILE=<disposable-index> git diff --cached --name-only
+<empty>
+$ git init --bare -q -b main {run-worktree}/.fm-scratch/v/gate.git
+$ git init -q -b main {run-worktree}/.fm-scratch/v/gate-seed
+$ git -C {run-worktree}/.fm-scratch/v/gate-seed add .gitignore
+$ git -C {run-worktree}/.fm-scratch/v/gate-seed commit -qm Candidate\ tracked\ ignore\ rules
+$ git --git-dir={run-worktree}/.fm-scratch/v/gate.git fetch -q {run-worktree}/.fm-scratch/v/gate-seed main:main
+$ git --git-dir={run-worktree}/.fm-scratch/v/gate.git worktree add -q {run-worktree}/.fm-scratch/v/gate-wt main
+$ bin/fm-lab-home.sh create {run-worktree}/.fm-scratch/v/gate-wt/.fm-scratch/document-run/.phase-brief-3103
+{run-worktree}/.fm-scratch/v/gate-wt/.fm-scratch/document-run/.phase-brief-3103
+$ git init -q {run-worktree}/.fm-scratch/v/gate-wt/.fm-scratch/auto-fix-run/nested
+$ git -C {run-worktree}/.fm-scratch/v/gate-wt check-ignore -v -- .fm-scratch/document-run/.phase-brief-3103/.fm-lab-home .fm-scratch/auto-fix-run/bundle.bin
+.gitignore:6:/.fm-scratch/	.fm-scratch/document-run/.phase-brief-3103/.fm-lab-home
+.gitignore:6:/.fm-scratch/	.fm-scratch/auto-fix-run/bundle.bin
+$ git status --porcelain --untracked-files=all
+?? src/.fm-scratch/keep.txt
+$ git -C {run-worktree}/.fm-scratch/v/gate-wt add -A
+$ git diff --cached --name-only
+src/.fm-scratch/keep.txt

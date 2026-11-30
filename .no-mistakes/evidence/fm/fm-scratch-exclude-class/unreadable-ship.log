@@ -1,0 +1,20 @@
+$ bin/fm-brief.sh lab-unreadable-ship-a3 demo --mode local-only
+scaffolded: {run-worktree}/.fm-scratch/v/lab/data/lab-unreadable-ship-a3/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+$ bin/fm-spawn.sh lab-unreadable-ship-a3 {run-worktree}/.fm-scratch/v/lab/projects/demo --mode local-only --yolo off --backend tmux bash\ {run-worktree}/.fm-scratch/v/worker.sh
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.fm-scratch/v/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+notice: lab-unreadable-ship-a3 ships mode=local-only while the standing posture for demo is no-mistakes - less rigor than the captain's standing posture; proceed only on a current explicit captain instruction or an intake judgment you can state
+spawned lab-unreadable-ship-a3 harness=bash kind=ship mode=local-only yolo=off window=scratch:fm-lab-unreadable-ship-a3 worktree={run-worktree}/.fm-scratch/v/pool/.treehouse/demo-62c7e0/1/demo
+Worker recorded its cwd after launch: {run-worktree}/.fm-scratch/v/pool/.treehouse/demo-62c7e0/1/demo
+$ git -C {run-worktree}/.fm-scratch/v/pool/.treehouse/demo-62c7e0/1/demo rev-parse --is-inside-work-tree
+fatal: gitfile does not point to a valid repository: {run-worktree}/.fm-scratch/v/pool/.treehouse/demo-62c7e0/1/demo/.git
+$ bin/fm-teardown.sh lab-unreadable-ship-a3 --force
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.fm-scratch/v/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+teardown: reaping leaked worktree process(es) for lab-unreadable-ship-a3: 2482 6321 89479
+teardown: force-killing leaked worktree process(es) for lab-unreadable-ship-a3: 89479
+🌳 Worktree returned to pool.
+teardown lab-unreadable-ship-a3 complete (window scratch:fm-lab-unreadable-ship-a3, worktree {run-worktree}/.fm-scratch/v/pool/.treehouse/demo-62c7e0/1/demo)
+Backlog: lab-unreadable-ship-a3 just finished (config/backlog-backend selects manual editing). Update {run-worktree}/.fm-scratch/v/lab/data/backlog.md - move lab-unreadable-ship-a3 to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+Unreadable worktree teardown exit: 0
+Task record retired normally.

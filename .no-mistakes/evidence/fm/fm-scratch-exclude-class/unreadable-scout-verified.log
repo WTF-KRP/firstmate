@@ -1,0 +1,13 @@
+Worker recorded its cwd after launch: {run-worktree}/.fm-scratch/v/pool/.treehouse/demo-62c7e0/1/demo
+$ git -C {run-worktree}/.fm-scratch/v/pool/.treehouse/demo-62c7e0/1/demo rev-parse --is-inside-work-tree
+fatal: gitfile does not point to a valid repository: {run-worktree}/.fm-scratch/v/pool/.treehouse/demo-62c7e0/1/demo/.git
+$ bin/fm-teardown.sh lab-unreadable-scout-a3
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.fm-scratch/v/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+teardown: reaping leaked worktree process(es) for lab-unreadable-scout-a3: 43955 52849
+teardown: force-killing leaked worktree process(es) for lab-unreadable-scout-a3: 43955
+🌳 Worktree returned to pool.
+teardown lab-unreadable-scout-a3 complete (window scratch:fm-lab-unreadable-scout-a3, worktree {run-worktree}/.fm-scratch/v/pool/.treehouse/demo-62c7e0/1/demo)
+Backlog: lab-unreadable-scout-a3 just finished (config/backlog-backend selects manual editing). Update {run-worktree}/.fm-scratch/v/lab/data/backlog.md - move lab-unreadable-scout-a3 to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+Unreadable worktree teardown exit: 0
+Task record retired normally.
