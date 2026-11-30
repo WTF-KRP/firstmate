@@ -1,0 +1,19 @@
+Candidate 996be7936b40e6bbd40b1be02938b8d51e09f99b
+2.1.332 (Claude Code)
+Product store appended demo-before as routine, sequence 1
+Started standalone Claude print session with the candidate Calm mod. It does not own fleet supervision.
+Claude initialized with Calm command: True
+Claude returned: READY error: False
+Product store appended demo-main as firstmate, sequence 2
+Product store appended demo-after as routine, sequence 3
+Claude initialized with Calm command: True
+Claude returned: DONE error: False
+Claude print exit 0
+Observed UI note control CALM_BEFORE_NOTE: True
+Observed UI note CALM_AFTER_NOTE: True
+Observed Firstmate note: False
+Observed false overflow: False
+2026-11-30T20:26:18.575Z [DEBUG] --plugin-dir <lab>/explicit-calm is one plugin: .claude-plugin at its top marks it
+2026-11-30T20:26:18.602Z [DEBUG] Read hooks.json for plugin fm (enabled=true): <lab>/explicit-calm/hooks/hooks.json
+2026-11-30T20:26:18.800Z [DEBUG] [fm] $.ui.log: ⛵ demo-before: CALM_BEFORE_NOTE
+2026-11-30T20:26:24.818Z [DEBUG] [fm] $.ui.log: ⛵ demo-after: CALM_AFTER_NOTE
