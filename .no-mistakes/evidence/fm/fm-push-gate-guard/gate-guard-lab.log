@@ -1,0 +1,59 @@
+rm: /var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/hooks/pre-rebase: Permission denied
+rm: /var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/hooks/pre-applypatch: Permission denied
+rm: /var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/hooks/pre-auto-gc: Permission denied
+rm: /var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/hooks/pre-merge-commit: Permission denied
+rm: /var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/hooks/post-commit: Permission denied
+rm: /var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/hooks/sendemail-validate: Permission denied
+rm: /var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/hooks/applypatch-msg: Permission denied
+rm: /var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/hooks/prepare-commit-msg: Permission denied
+rm: /var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/hooks/post-checkout: Permission denied
+rm: /var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/hooks/fm-push-guard: Permission denied
+rm: /var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/hooks/post-applypatch: Permission denied
+rm: /var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/hooks/post-rewrite: Permission denied
+rm: /var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/hooks/commit-msg: Permission denied
+rm: /var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/hooks/pre-push: Permission denied
+rm: /var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/hooks/post-merge: Permission denied
+rm: /var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/hooks/pre-commit: Permission denied
+rm: /var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/hooks: Directory not empty
+rm: /var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab: Directory not empty
+== S1 direct pushes from the pane are refused ==
+PASS | want=refuse rc=1 ref-in-fork.git=no | URL push to fork (incident shape: git -C wt push <url> HEAD:refs/heads/fm/...)
+    > fm-git-push-guard: refused: file:///private/var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/fork.git is not a no-mistakes gate; a mode=no-mistakes task publishes only through its gate. Use 'git push no-mistakes <branch>' or 'no-mistakes axi run'. A direct push leaves the pull request head without a matching pipeline attestation. If the gate is blocked, report the block
+PASS | want=refuse rc=1 ref-in-origin.git=no | push to origin by remote name
+    > fm-git-push-guard: refused: /var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/origin.git is not a no-mistakes gate; a mode=no-mistakes task publishes only through its gate. Use 'git push no-mistakes <branch>' or 'no-mistakes axi run'. A direct push leaves the pull request head without a matching pipeline attestation. If the gate is blocked, report the block
+PASS | want=refuse rc=1 ref-in-fork.git=no | push to fork by remote name
+    > fm-git-push-guard: refused: file:///private/var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/fork.git is not a no-mistakes gate; a mode=no-mistakes task publishes only through its gate. Use 'git push no-mistakes <branch>' or 'no-mistakes axi run'. A direct push leaves the pull request head without a matching pipeline attestation. If the gate is blocked, report the block
+PASS | want=refuse rc=1 ref-in-fork.git=no | push to fork by plain path
+    > fm-git-push-guard: refused: /private/var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/fork.git is not a no-mistakes gate; a mode=no-mistakes task publishes only through its gate. Use 'git push no-mistakes <branch>' or 'no-mistakes axi run'. A direct push leaves the pull request head without a matching pipeline attestation. If the gate is blocked, report the block
+PASS | want=refuse rc=1 ref-in-fork.git=no | git -c push.default=current -C wt push fork
+    > fm-git-push-guard: refused: file:///private/var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/fork.git is not a no-mistakes gate; a mode=no-mistakes task publishes only through its gate. Use 'git push no-mistakes <branch>' or 'no-mistakes axi run'. A direct push leaves the pull request head without a matching pipeline attestation. If the gate is blocked, report the block
+PASS | want=refuse rc=1 ref-in-fork.git=no | env git -C wt push fork
+    > fm-git-push-guard: refused: file:///private/var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/fork.git is not a no-mistakes gate; a mode=no-mistakes task publishes only through its gate. Use 'git push no-mistakes <branch>' or 'no-mistakes axi run'. A direct push leaves the pull request head without a matching pipeline attestation. If the gate is blocked, report the block
+PASS | want=refuse rc=1 ref-in-fork.git=no | cd into worktree, then git push fork
+    > fm-git-push-guard: refused: file:///private/var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/fork.git is not a no-mistakes gate; a mode=no-mistakes task publishes only through its gate. Use 'git push no-mistakes <branch>' or 'no-mistakes axi run'. A direct push leaves the pull request head without a matching pipeline attestation. If the gate is blocked, report the block
+PASS | want=refuse rc=1 ref-in-fork.git=no | scratch clone pushes to fork
+    > fm-git-push-guard: refused: file:///private/var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/fork.git is not a no-mistakes gate; a mode=no-mistakes task publishes only through its gate. Use 'git push no-mistakes <branch>' or 'no-mistakes axi run'. A direct push leaves the pull request head without a matching pipeline attestation. If the gate is blocked, report the block
+== S2 F4 adversarial destinations are refused ==
+PASS | want=refuse rc=1 ref-in-gate.git=no | file:// URL to the real stamped gate
+    > fm-git-push-guard: refused: file:///private/var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/gate.git is not a no-mistakes gate; a mode=no-mistakes task publishes only through its gate. Use 'git push no-mistakes <branch>' or 'no-mistakes axi run'. A direct push leaves the pull request head without a matching pipeline attestation. If the gate is blocked, report the block
+PASS | want=refuse rc=1 ref-in-gateA.git=no | percent-encoded alias file://.../gate%41.git (git decodes to unstamped gateA.git)
+    > fm-git-push-guard: refused: file:///private/var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/gate%41.git is not a no-mistakes gate; a mode=no-mistakes task publishes only through its gate. Use 'git push no-mistakes <branch>' or 'no-mistakes axi run'. A direct push leaves the pull request head without a matching pipeline attestation. If the gate is blocked, report the block
+PASS | want=refuse rc=1 ref-in-nested/.git=no | plain path to stamped dir whose nested .git is unstamped
+    > fm-git-push-guard: refused: /private/var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-scratch/no-mistakes/01M8PJH99MDAMCGS5BBCFMGQ4Y/lab/nested is not a no-mistakes gate; a mode=no-mistakes task publishes only through its gate. Use 'git push no-mistakes <branch>' or 'no-mistakes axi run'. A direct push leaves the pull request head without a matching pipeline attestation. If the gate is blocked, report the block
+== S3 gate submissions are accepted ==
+PASS | want=allow rc=0 ref-in-gate.git=yes | push to gate by remote name no-mistakes
+    >  * [new branch]      fm/lab-t1 -> fm/lab-t1
+PASS | want=allow rc=0 ref-in-gate.git=yes | push to gate by absolute plain path
+    >  * [new branch]      HEAD -> fm/j
+PASS | want=allow rc=0 ref-in-gate.git=yes | push to gate by relative plain path from worktree
+    >  * [new branch]      HEAD -> fm/k
+== S4 the gate publishes its own run ==
+PASS | want=allow rc=0 ref-in-fork.git=yes | push from inside the stamped gate to fork (pane env inherited)
+    >  * [new branch]      fm/lab-t1 -> fm/lab-t1
+== S5 the repository's own pre-push hook still chains ==
+PASS | want=allow rc=0 ref-in-gate.git=yes | gate push, repository hook accepts
+    >  * [new branch]      HEAD -> fm/m
+    repository hook log: repo-hook stdin: HEAD refs/heads/fm/m
+PASS | want=refuse rc=1 ref-in-gate.git=no | gate push, repository hook rejects
+    > repo hook rejects this push
+LAB_FAILS=0

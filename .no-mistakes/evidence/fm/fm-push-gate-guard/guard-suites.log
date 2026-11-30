@@ -1,0 +1,31 @@
+FM_TEST_BEGIN 2026-11-30T16:19:54Z tests/fm-git-push-guard-gate.test.sh family=unclassified expected_gate_skip=none
+1..14
+ok - gate guard: the unguarded hook setup reproduces the direct-push and parser-miss cases
+ok - gate guard: the recorded URL pushes to the fork are refused
+ok - gate guard: a scratch delivery clone cannot push to the fork, with or without a gate remote
+ok - gate guard: cd &&, git -c, env git, an env prefix and another branch name are all refused
+ok - gate guard: pushes to the stamped gate pass by name, with options and by path
+ok - gate guard: a file:// URL is refused even when it names the gate
+ok - gate guard: a percent-encoded alias cannot land in an unstamped twin
+ok - gate guard: an unstamped .git nested in a stamped gate cannot receive the push
+ok - gate guard: a stamped sibling cannot authorize an unstamped destination
+ok - gate guard: the gate's own publication from its worktree reaches the fork
+ok - gate guard: the repository's own pre-push hook runs after the guard passes and still blocks
+ok - gate guard: https and ssh fork URLs are refused
+ok - gate guard: spawn protects no-mistakes Claude/Codex ships with either trailer setting and preserves other ship modes
+ok - gate guard: promotion protects existing pane hooks, refuses missing hooks, and preserves Gerrit
+FM_TEST_COMPLETE
+FM_TEST_END 2026-11-30T16:23:13Z tests/fm-git-push-guard-gate.test.sh exit=0 duration_ms=199276 gate_skip=false
+FM_TEST_BEGIN 2026-11-30T16:23:13Z tests/fm-git-push-guard.test.sh family=unclassified expected_gate_skip=none
+ok - push guard: origin, origin's URL, and a remote aliasing origin's URL are all refused
+ok - push guard: the backup remote takes only backup/<id>, never the task branch or prefix
+ok - push guard: with an empty task prefix the bare task branch is still refused anywhere
+ok - push guard: the repository's own pre-push hook runs after the guard passes and still blocks
+ok - push guard: an unreadable guard file refuses every push
+# all fm-git-push-guard tests passed
+FM_TEST_END 2026-11-30T16:23:21Z tests/fm-git-push-guard.test.sh exit=0 duration_ms=7967 gate_skip=false
+FM_TEST_SUMMARY total=2 failed=0 skipped_gate=0 duration_ms=207648
+FM_TEST_SUMMARY_FAMILY family=unclassified count=2 duration_ms=207243 failed=0
+FM_TEST_SLOWEST rank=1 script=tests/fm-git-push-guard-gate.test.sh duration_ms=199276
+FM_TEST_SLOWEST rank=2 script=tests/fm-git-push-guard.test.sh duration_ms=7967
+exit=0
