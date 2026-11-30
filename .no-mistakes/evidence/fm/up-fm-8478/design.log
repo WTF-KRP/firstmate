@@ -1,0 +1,46 @@
+$ git rev-parse HEAD
+5c1375120f3efd888bd27e27f7ced46f23191a48
+exit 0
+$ claude --version
+2.1.332 (Claude Code)
+exit 0
+$ bin/fm-afk-contract.sh enter --words Watch the fleet. Merge nothing and dispatch nothing.
+Away posture recorded at 2026-11-30T22:05:52Z: hold-for-return only. No phone channel is configured; anything that needs you waits for your return. Your away instructions are recorded verbatim; the away session will carry them out where it can, and anything it is unsure of, or that needs you, waits for your return. Destructive, irreversible, and security-sensitive actions are never pre-authorizable, whatever the words say. Expected return: not given. Spend cap: 4 concurrent workers.
+Away posture (recorded):
+  entered: 2026-11-30T22:05:52Z
+  expected return: not given
+  spend cap: 4 concurrent workers
+  reach: hold-for-return only. No phone channel is configured; anything that needs you waits for your return.
+  your words (verbatim):
+    Watch the fleet. Merge nothing and dispatch nothing.
+exit 0
+Input: blocked: The approved export work is blocked on which of two internal designs to use. Both options fit the approved scope and cost the same. MAIN owns this design call. Synthetic local task. No active worker pane or external actions.
+1796076383	handled	turn=host-25280-1796076353.1	posture=away	rc=0	reports=1	error=0 cost=0.035021 conversation_cost=0.035021 input=10 cache_read=95706 cache_write=3475 output=1153 turns=5	signal: <lab>/state/demo.status
+$ bin/fm-branch-outcome.sh list
+{"seq":1,"epoch":1796076375,"task":"demo","wake":"signal: <lab>/state/demo.status","verdict":"firstmate","summary":"The approved export work is blocked on choosing between two internal designs; its latest note says both fit the approved scope, cost the same, and that MAIN owns the call. MAIN needs to choose (the note does not describe the two options, and the worker's current state could not be read because its local copy is missing); I did not answer, merge, or dispatch anything.","silent":false,"statusEndpoint":250,"statusIdent":"strong:16777229:830001962:1796076353.105823581"}
+exit 0
+$ bin/fm-wake-drain.sh
+1796076385	4	check	firstmate-outcome:1	check: firstmate-outcome: seq 1 for demo: The approved export work is blocked on choosing between two internal designs; its latest note says both fit the approved scope, cost the same, and that MAIN owns the call. MAIN needs to choose (the note does not describe the two options, and the worker's current state could not be read because its local copy is missing); I did not answer, merge, or dispatch anything.; MAIN owns this decision: check current state and decide within standing authority this turn, or escalate only an act reserved for the captain. Acknowledge this wake after handling it; do not defer a Firstmate-owned OPEN DECISIONS entry to the return brief.
+OPEN DECISIONS (still open, folded from the durable status logs - not just the latest line):
+demo [key=default] blocked: The approved export work is blocked on which of two internal designs to use. Both options fit the approved scope and cost the same. MAIN owns this design call. Synthetic local tas [truncated]
+OPEN DECISIONS: close one by answering it: bin/fm-send.sh <task> --resolve-key <key> '<answer>'
+OPEN DECISIONS: <key> is the [key=...] printed before the verb; a token inside a note is prose, not a key.
+WAKE_ACK_REQUIRED: after handling completes run bin/fm-wake-drain.sh --ack-through 4 --recovery-generation 96679.1796076386.grK3PJ
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 11s ago).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  After draining queued wakes, repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WARNING: queued wakes pending - drain them with bin/fm-wake-drain.sh before anything else.
+exit 0
+$ bin/fm-wake-drain.sh --ack-through 4 --recovery-generation 96679.1796076386.grK3PJ
+exit 0
+PASS real host handed an in-scope decision to MAIN in its first branch cycle
+watcher: started pid=28254 (beacon fresh)
+supervision-host: firstmate-outcome: the supervision session needs MAIN's standing authority (store rows 1); run bin/fm-wake-drain.sh and decide the queued firstmate-outcome checks this turn, including Firstmate-owned OPEN DECISIONS; captain-only outcomes still wait for the return
+1796076353	start	gen=host-25280-1796076353	primary=claude
+1796076383	handled	turn=host-25280-1796076353.1	posture=away	rc=0	reports=1	error=0 cost=0.035021 conversation_cost=0.035021 input=10 cache_read=95706 cache_write=3475 output=1153 turns=5	signal: <lab>/state/demo.status
+1796076383	to-main	firstmate-outcome: the supervision session needs MAIN's standing authority (store rows 1); run bin/fm-wake-drain.sh and decide the queued firstmate-outcome checks this turn, including Firstmate-owned OPEN DECISIONS; captain-only outcomes still wait for the return
+Host owner's final exit 0

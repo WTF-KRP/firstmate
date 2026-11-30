@@ -1,0 +1,27 @@
+$ git rev-parse HEAD
+5c1375120f3efd888bd27e27f7ced46f23191a48
+exit 0
+$ bin/fm-afk-contract.sh enter --words Watch the fleet. Merge nothing and dispatch nothing.
+Away posture recorded at 2026-11-30T22:04:03Z: hold-for-return only. No phone channel is configured; anything that needs you waits for your return. Your away instructions are recorded verbatim; the away session will carry them out where it can, and anything it is unsure of, or that needs you, waits for your return. Destructive, irreversible, and security-sensitive actions are never pre-authorizable, whatever the words say. Expected return: not given. Spend cap: 4 concurrent workers.
+Away posture (recorded):
+  entered: 2026-11-30T22:04:03Z
+  expected return: not given
+  spend cap: 4 concurrent workers
+  reach: hold-for-return only. No phone channel is configured; anything that needs you waits for your return.
+  your words (verbatim):
+    Watch the fleet. Merge nothing and dispatch nothing.
+exit 0
+$ tmux -f /dev/null -L fm-lab new-session -d -s primary -x 150 -y 38 -c <gate worktree> -e FM_HOME=<lab> claude --setting-sources project --strict-mcp-config --model haiku
+exit 0
+ Accessing workspace:
+ Quick safety check: Is this a project you created or one you trust? (Like your own code, a well-known open source project, or work from your team).
+ Claude Code'll be able to read, edit, and execute files here.
+ ⚠ This folder configures hooks that can run commands without asking, declared in .claude/settings.json
+ Trusting this folder loads .claude/settings.json (runs commands).
+ Security guide
+ ❯ No, exit
+   Yes, I trust this folder
+ Enter to confirm · Esc to cancel
+BLOCKED interactive first-run/trust screen precedes the usable composer.
+$ tmux -f /dev/null -L fm-lab kill-server
+exit 0

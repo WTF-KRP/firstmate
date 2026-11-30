@@ -1,0 +1,18 @@
+$ git rev-parse HEAD
+5c1375120f3efd888bd27e27f7ced46f23191a48
+exit 0
+$ git show -s --format=%H%n%P%n%s 5c1375120f3efd888bd27e27f7ced46f23191a48
+5c1375120f3efd888bd27e27f7ced46f23191a48
+db58847d8ae52afc69b13fe3cc38438286ff6c82 df53ac9f32389903bcce2f8da3e66743e0a09c35
+Merge origin/main into Firstmate decision routing fix
+exit 0
+$ git merge-base --is-ancestor df53ac9f32389903bcce2f8da3e66743e0a09c35 5c1375120f3efd888bd27e27f7ced46f23191a48
+exit 0
+$ git merge-base --is-ancestor db58847d8ae52afc69b13fe3cc38438286ff6c82 5c1375120f3efd888bd27e27f7ced46f23191a48
+exit 0
+$ git merge-base --is-ancestor 30ddef91b81a42ba582bd5a1366b0cef9c0f0a46 5c1375120f3efd888bd27e27f7ced46f23191a48
+exit 0
+$ git merge-base --is-ancestor 996be7936b40e6bbd40b1be02938b8d51e09f99b 5c1375120f3efd888bd27e27f7ced46f23191a48
+exit 0
+$ git merge-base --is-ancestor 5c1375120f3efd888bd27e27f7ced46f23191a48 5c1375120f3efd888bd27e27f7ced46f23191a48
+exit 0

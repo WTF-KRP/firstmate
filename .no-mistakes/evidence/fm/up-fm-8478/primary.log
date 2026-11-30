@@ -1,0 +1,34 @@
+$ git rev-parse HEAD
+5c1375120f3efd888bd27e27f7ced46f23191a48
+exit 0
+$ bin/fm-afk-contract.sh enter --words Watch the fleet. Merge nothing and dispatch nothing.
+Away posture recorded at 2026-11-30T22:03:32Z: hold-for-return only. No phone channel is configured; anything that needs you waits for your return. Your away instructions are recorded verbatim; the away session will carry them out where it can, and anything it is unsure of, or that needs you, waits for your return. Destructive, irreversible, and security-sensitive actions are never pre-authorizable, whatever the words say. Expected return: not given. Spend cap: 4 concurrent workers.
+Away posture (recorded):
+  entered: 2026-11-30T22:03:32Z
+  expected return: not given
+  spend cap: 4 concurrent workers
+  reach: hold-for-return only. No phone channel is configured; anything that needs you waits for your return.
+  your words (verbatim):
+    Watch the fleet. Merge nothing and dispatch nothing.
+exit 0
+$ tmux -f /dev/null -L fm-lab new-session -d -s primary -x 150 -y 38 -c <gate worktree> -e FM_HOME=<lab> claude --setting-sources project --strict-mcp-config --model haiku
+error connecting to <lab>/tmux/tmux-501/fm-lab (File name too long)
+exit 1
+Traceback (most recent call last):
+  File "<gate worktree>/.test-8478.py", line 333, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "<gate worktree>/.test-8478.py", line 324, in main
+    return primary(mode == "private-primary")
+  File "<gate worktree>/.test-8478.py", line 170, in primary
+    run(command + ["new-session", "-d", "-s", "primary", "-x", "150", "-y", "38",
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   "-c", str(ROOT), "-e", f"FM_HOME={lab}",
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   "claude", "--setting-sources", "project",
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   "--strict-mcp-config", "--model", "haiku"], env)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<gate worktree>/.test-8478.py", line 44, in run
+    raise AssertionError(f"{args[0]} returned {result.returncode}, expected {expected}")
+AssertionError: tmux returned 1, expected 0
