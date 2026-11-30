@@ -1,0 +1,13 @@
+df53ac9f32389903bcce2f8da3e66743e0a09c35
+
+$ git status --porcelain=v1 --untracked-files=all
+?? .fm-scratch/.validation-7778/output
+?? .fm-scratch/lab/.fm-lab-home
+
+$ git add -A
+
+$ git diff --cached --name-only
+.fm-scratch/.validation-7778/output
+.fm-scratch/lab/.fm-lab-home
+
+Both disposable files appeared in broad staging on the base revision.

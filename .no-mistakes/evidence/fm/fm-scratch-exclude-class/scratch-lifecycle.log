@@ -1,0 +1,359 @@
+Candidate 548b1849e0d1eade93a7803f8cf3e4992a8c3b90
+$ <worktree>/bin/fm-lab-home.sh create <fixture>/lab
+exit 0
+<fixture>/lab
+$ tmux -S <fixture>/s -f /dev/null new-session -d -x 160 -y 36 -s scratch-test -c <worktree> '/bin/bash --noprofile --norc'
+exit 0
+
+### gate-staging
+$ git -C <worktree> merge-base --is-ancestor ba4f4614ab62dd4572d627ab9e14d81142a81fed HEAD
+exit 0
+$ git -C <worktree> merge-base --is-ancestor df53ac9f32389903bcce2f8da3e66743e0a09c35 HEAD
+exit 0
+$ git -C <fixture>/gate.git worktree add -q --detach <fixture>/gate-wt FETCH_HEAD
+exit 0
+$ git -C <fixture>/gate-wt rev-parse HEAD
+exit 0
+548b1849e0d1eade93a7803f8cf3e4992a8c3b90
+$ git -C <fixture>/gate-wt rev-parse --path-format=absolute --git-path info/exclude
+exit 0
+<fixture>/gate.git/info/exclude
+$ <worktree>/bin/fm-lab-home.sh create <fixture>/gate-wt/.fm-scratch/phase-brief-3103
+exit 0
+<fixture>/gate-wt/.fm-scratch/phase-brief-3103
+$ git -C <fixture>/gate-wt check-ignore -v .fm-scratch/phase-brief-3103/.fm-lab-home .fm-scratch/.validation-7778/bundle.dat
+exit 0
+.gitignore:6:/.fm-scratch/	.fm-scratch/phase-brief-3103/.fm-lab-home
+.gitignore:6:/.fm-scratch/	.fm-scratch/.validation-7778/bundle.dat
+$ git -C <fixture>/gate-wt status --porcelain=v1 --untracked-files=all
+exit 0
+?? src/.fm-scratch/keep.txt
+$ git -C <fixture>/gate-wt add -A
+exit 0
+$ git -C <fixture>/gate-wt diff --cached --name-only
+exit 0
+src/.fm-scratch/keep.txt
+$ mktemp -d <fixture>/gate-lab.XXXXXX
+exit 0
+<fixture>/gate-lab.GJ6eEH
+$ <worktree>/bin/fm-lab-home.sh create <fixture>/gate-lab.GJ6eEH
+exit 0
+<fixture>/gate-lab.GJ6eEH
+$ git -C <fixture>/gate-wt add -A
+exit 0
+$ git -C <fixture>/gate-wt diff --cached --name-only
+exit 0
+src/.fm-scratch/keep.txt
+RESULT gate-staging PASSED
+
+### spawn-and-brief
+$ <worktree>/bin/fm-brief.sh verify-vi_i4akaa-ship-a1 launch --mode local-only
+exit 0
+scaffolded: <fixture>/lab/data/verify-vi_i4akaa-ship-a1/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+Generated worker brief excerpts
+Keep all disposable scratch, lab homes and test output in the worktree's `.fm-scratch/` directory, which Firstmate creates and excludes from Git, or in the system temporary directory.
+Keep deliverable files outside that scratch root; scratch is removed during teardown and must never be force-added to Git.
+$ <worktree>/bin/fm-spawn.sh verify-vi_i4akaa-ship-a1 <fixture>/lab/projects/launch --backend tmux --harness '/bin/bash <fixture>/worker.sh verify-vi_i4akaa-ship-a1' --mode local-only --yolo off
+exit 0
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/lab
+spawned verify-vi_i4akaa-ship-a1 harness=bash kind=ship mode=local-only yolo=off window=scratch-test:fm-verify-vi_i4akaa-ship-a1 worktree=<fixture>/pool/.treehouse/launch-f302a5/1/launch
+WORKER START verify-vi_i4akaa-ship-a1 at <fixture>/pool/.treehouse/launch-f302a5/1/launch
+$ <worktree>/bin/fm-lab-home.sh create <fixture>/pool/.treehouse/launch-f302a5/1/launch/.fm-scratch/phase-brief-3103
+exit 0
+<fixture>/pool/.treehouse/launch-f302a5/1/launch/.fm-scratch/phase-brief-3103
+$ git -C <fixture>/pool/.treehouse/launch-f302a5/1/launch check-ignore -v .fm-scratch/phase-brief-3103/.fm-lab-home .fm-scratch/.validation-7778/bundle.dat
+exit 0
+<fixture>/lab/projects/launch/.git/info/exclude:7:/.fm-scratch/	.fm-scratch/phase-brief-3103/.fm-lab-home
+<fixture>/lab/projects/launch/.git/info/exclude:7:/.fm-scratch/	.fm-scratch/.validation-7778/bundle.dat
+$ git -C <fixture>/pool/.treehouse/launch-f302a5/1/launch status --porcelain=v1 --untracked-files=all
+exit 0
+?? src/.fm-scratch/keep.txt
+$ git -C <fixture>/pool/.treehouse/launch-f302a5/1/launch add -A
+exit 0
+$ git -C <fixture>/pool/.treehouse/launch-f302a5/1/launch diff --cached --name-only
+exit 0
+src/.fm-scratch/keep.txt
+$ <worktree>/bin/fm-teardown.sh verify-vi_i4akaa-ship-a1
+exit 0
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/lab
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 12s ago).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+teardown: reaping leaked worktree process(es) for verify-vi_i4akaa-ship-a1: 69932
+teardown: force-killing leaked worktree process(es) for verify-vi_i4akaa-ship-a1: 69932
+🌳 Worktree returned to pool.
+teardown verify-vi_i4akaa-ship-a1 complete (window scratch-test:fm-verify-vi_i4akaa-ship-a1, worktree <fixture>/pool/.treehouse/launch-f302a5/1/launch)
+Backlog: verify-vi_i4akaa-ship-a1 just finished (this home keeps no markdown backlog at <fixture>/lab/data/backlog.md). Update <fixture>/lab/data/backlog.md - move verify-vi_i4akaa-ship-a1 to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+$ <worktree>/bin/fm-brief.sh verify-vi_i4akaa-scout-a1 launch --scout
+exit 0
+scaffolded: <fixture>/lab/data/verify-vi_i4akaa-scout-a1/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})
+Generated worker brief excerpts
+2. Keep all disposable scratch, lab homes and test output in the worktree's `.fm-scratch/` directory, which Firstmate creates and excludes from Git, or in the system temporary directory.
+Keep deliverable files outside that scratch root; scratch is removed during teardown and must never be force-added to Git.
+$ <worktree>/bin/fm-spawn.sh verify-vi_i4akaa-scout-a1 <fixture>/lab/projects/launch --backend tmux --harness '/bin/bash <fixture>/worker.sh verify-vi_i4akaa-scout-a1' --scout
+exit 0
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/lab
+spawned verify-vi_i4akaa-scout-a1 harness=bash kind=scout window=scratch-test:fm-verify-vi_i4akaa-scout-a1 worktree=<fixture>/pool/.treehouse/launch-f302a5/1/launch
+WORKER START verify-vi_i4akaa-scout-a1 at <fixture>/pool/.treehouse/launch-f302a5/1/launch
+$ <worktree>/bin/fm-lab-home.sh create <fixture>/pool/.treehouse/launch-f302a5/1/launch/.fm-scratch/phase-brief-3103
+exit 0
+<fixture>/pool/.treehouse/launch-f302a5/1/launch/.fm-scratch/phase-brief-3103
+$ git -C <fixture>/pool/.treehouse/launch-f302a5/1/launch check-ignore -v .fm-scratch/phase-brief-3103/.fm-lab-home .fm-scratch/.validation-7778/bundle.dat
+exit 0
+<fixture>/lab/projects/launch/.git/info/exclude:7:/.fm-scratch/	.fm-scratch/phase-brief-3103/.fm-lab-home
+<fixture>/lab/projects/launch/.git/info/exclude:7:/.fm-scratch/	.fm-scratch/.validation-7778/bundle.dat
+$ git -C <fixture>/pool/.treehouse/launch-f302a5/1/launch status --porcelain=v1 --untracked-files=all
+exit 0
+?? src/.fm-scratch/keep.txt
+$ git -C <fixture>/pool/.treehouse/launch-f302a5/1/launch add -A
+exit 0
+$ git -C <fixture>/pool/.treehouse/launch-f302a5/1/launch diff --cached --name-only
+exit 0
+src/.fm-scratch/keep.txt
+$ <worktree>/bin/fm-promote.sh verify-vi_i4akaa-scout-a1 --mode local-only --yolo off
+exit 0
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 35s ago).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+promoted verify-vi_i4akaa-scout-a1 to ship mode=local-only yolo=off (teardown protection restored)
+wrote ship instructions for mode=local-only: <fixture>/lab/data/verify-vi_i4akaa-scout-a1/ship-instructions.md
+next: FM_HOME=<fixture>/lab bin/fm-send.sh fm-verify-vi_i4akaa-scout-a1 "$(cat <fixture>/lab/data/verify-vi_i4akaa-scout-a1/ship-instructions.md)"
+Keep all disposable scratch, lab homes and test output in the worktree's `.fm-scratch/` directory, which Firstmate creates and excludes from Git, or in the system temporary directory.
+Keep deliverable files outside that scratch root; scratch is removed during teardown and must never be force-added to Git.
+$ <worktree>/bin/fm-teardown.sh verify-vi_i4akaa-scout-a1
+exit 0
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/lab
+WARNING: watcher still down (same stale episode; last beat: 39s ago, grace 300s) - full banner already printed this episode.
+teardown: reaping leaked worktree process(es) for verify-vi_i4akaa-scout-a1: 16047
+teardown: force-killing leaked worktree process(es) for verify-vi_i4akaa-scout-a1: 16047
+🌳 Worktree returned to pool.
+teardown verify-vi_i4akaa-scout-a1 complete (window scratch-test:fm-verify-vi_i4akaa-scout-a1, worktree <fixture>/pool/.treehouse/launch-f302a5/1/launch)
+Backlog: verify-vi_i4akaa-scout-a1 just finished (this home keeps no markdown backlog at <fixture>/lab/data/backlog.md). Update <fixture>/lab/data/backlog.md - move verify-vi_i4akaa-scout-a1 to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+RESULT spawn-and-brief PASSED
+
+### spawn-collisions
+$ <worktree>/bin/fm-brief.sh verify-vi_i4akaa-tracked-a1 collision-tracked --mode local-only
+exit 0
+scaffolded: <fixture>/lab/data/verify-vi_i4akaa-tracked-a1/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+Generated worker brief excerpts
+Keep all disposable scratch, lab homes and test output in the worktree's `.fm-scratch/` directory, which Firstmate creates and excludes from Git, or in the system temporary directory.
+Keep deliverable files outside that scratch root; scratch is removed during teardown and must never be force-added to Git.
+$ <worktree>/bin/fm-spawn.sh verify-vi_i4akaa-tracked-a1 <fixture>/lab/projects/collision-tracked --backend tmux --harness '/bin/bash <fixture>/worker.sh verify-vi_i4akaa-tracked-a1' --mode local-only --yolo off
+exit 1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/lab
+error: <fixture>/pool/.treehouse/collision-tracked-104b29/1/collision-tracked/.fm-scratch is tracked, linked or not a directory; refusing to reserve worker scratch
+tracked: launch refused and collision preserved. No worker start or task record.
+$ <worktree>/bin/fm-brief.sh verify-vi_i4akaa-symlink-a1 collision-symlink --mode local-only
+exit 0
+scaffolded: <fixture>/lab/data/verify-vi_i4akaa-symlink-a1/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+Generated worker brief excerpts
+Keep all disposable scratch, lab homes and test output in the worktree's `.fm-scratch/` directory, which Firstmate creates and excludes from Git, or in the system temporary directory.
+Keep deliverable files outside that scratch root; scratch is removed during teardown and must never be force-added to Git.
+$ treehouse get --lease --lease-holder seed
+exit 0
+🌳 Setting up worktree...
+🌳 Leased worktree at <fixture>/pool/.treehouse/collision-symlink-871dab/1/collision-symlink. Run 'treehouse return <fixture>/pool/.treehouse/collision-symlink-871dab/1/collision-symlink' to release it.
+<fixture>/pool/.treehouse/collision-symlink-871dab/1/collision-symlink
+$ treehouse return --force <fixture>/pool/.treehouse/collision-symlink-871dab/1/collision-symlink
+exit 0
+🌳 Worktree returned to pool.
+$ <worktree>/bin/fm-spawn.sh verify-vi_i4akaa-symlink-a1 <fixture>/lab/projects/collision-symlink --backend tmux --harness '/bin/bash <fixture>/worker.sh verify-vi_i4akaa-symlink-a1' --mode local-only --yolo off
+exit 1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/lab
+error: <fixture>/pool/.treehouse/collision-symlink-871dab/1/collision-symlink/.fm-scratch is tracked, linked or not a directory; refusing to reserve worker scratch
+symlink: launch refused and collision preserved. No worker start or task record.
+$ <worktree>/bin/fm-brief.sh verify-vi_i4akaa-file-a1 collision-file --mode local-only
+exit 0
+scaffolded: <fixture>/lab/data/verify-vi_i4akaa-file-a1/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+Generated worker brief excerpts
+Keep all disposable scratch, lab homes and test output in the worktree's `.fm-scratch/` directory, which Firstmate creates and excludes from Git, or in the system temporary directory.
+Keep deliverable files outside that scratch root; scratch is removed during teardown and must never be force-added to Git.
+$ treehouse get --lease --lease-holder seed
+exit 0
+🌳 Setting up worktree...
+🌳 Leased worktree at <fixture>/pool/.treehouse/collision-file-f8a4b9/1/collision-file. Run 'treehouse return <fixture>/pool/.treehouse/collision-file-f8a4b9/1/collision-file' to release it.
+<fixture>/pool/.treehouse/collision-file-f8a4b9/1/collision-file
+$ treehouse return --force <fixture>/pool/.treehouse/collision-file-f8a4b9/1/collision-file
+exit 0
+🌳 Worktree returned to pool.
+$ <worktree>/bin/fm-spawn.sh verify-vi_i4akaa-file-a1 <fixture>/lab/projects/collision-file --backend tmux --harness '/bin/bash <fixture>/worker.sh verify-vi_i4akaa-file-a1' --mode local-only --yolo off
+exit 1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/lab
+error: <fixture>/pool/.treehouse/collision-file-f8a4b9/1/collision-file/.fm-scratch is tracked, linked or not a directory; refusing to reserve worker scratch
+file: launch refused and collision preserved. No worker start or task record.
+$ <worktree>/bin/fm-brief.sh verify-vi_i4akaa-unignored-a1 collision-unignored --mode local-only
+exit 0
+scaffolded: <fixture>/lab/data/verify-vi_i4akaa-unignored-a1/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+Generated worker brief excerpts
+Keep all disposable scratch, lab homes and test output in the worktree's `.fm-scratch/` directory, which Firstmate creates and excludes from Git, or in the system temporary directory.
+Keep deliverable files outside that scratch root; scratch is removed during teardown and must never be force-added to Git.
+$ <worktree>/bin/fm-spawn.sh verify-vi_i4akaa-unignored-a1 <fixture>/lab/projects/collision-unignored --backend tmux --harness '/bin/bash <fixture>/worker.sh verify-vi_i4akaa-unignored-a1' --mode local-only --yolo off
+exit 1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/lab
+error: cannot create and Git-exclude <fixture>/pool/.treehouse/collision-unignored-e1e35f/1/collision-unignored/.fm-scratch; refusing to launch with visible worker scratch
+unignored: launch refused and collision preserved. No worker start or task record.
+RESULT spawn-collisions PASSED
+
+### safe-teardown
+$ <worktree>/bin/fm-brief.sh verify-vi_i4akaa-safety-a1 safe-cleanup --mode local-only
+exit 0
+scaffolded: <fixture>/lab/data/verify-vi_i4akaa-safety-a1/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+Generated worker brief excerpts
+Keep all disposable scratch, lab homes and test output in the worktree's `.fm-scratch/` directory, which Firstmate creates and excludes from Git, or in the system temporary directory.
+Keep deliverable files outside that scratch root; scratch is removed during teardown and must never be force-added to Git.
+$ <worktree>/bin/fm-spawn.sh verify-vi_i4akaa-safety-a1 <fixture>/lab/projects/safe-cleanup --backend tmux --harness '/bin/bash <fixture>/worker.sh verify-vi_i4akaa-safety-a1' --mode local-only --yolo off
+exit 0
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/lab
+spawned verify-vi_i4akaa-safety-a1 harness=bash kind=ship mode=local-only yolo=off window=scratch-test:fm-verify-vi_i4akaa-safety-a1 worktree=<fixture>/pool/.treehouse/safe-cleanup-c3791e/1/safe-cleanup
+WORKER START verify-vi_i4akaa-safety-a1 at <fixture>/pool/.treehouse/safe-cleanup-c3791e/1/safe-cleanup
+$ <worktree>/bin/fm-teardown.sh verify-vi_i4akaa-safety-a1
+exit 1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/lab
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 95s ago).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REFUSED: worktree <fixture>/pool/.treehouse/safe-cleanup-c3791e/1/safe-cleanup has uncommitted changes.
+uncommitted changes present (untracked-only leftovers)
+untracked paths (up to 10):
+  new-project-work.txt
+Commit them (or get the captain's explicit OK to discard, then --force).
+Refusal preserved the uncommitted deliverable, task record and nested scratch.
+$ <worktree>/bin/fm-teardown.sh verify-vi_i4akaa-safety-a1
+exit 0
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/lab
+WARNING: watcher still down (same stale episode; last beat: 98s ago, grace 300s) - full banner already printed this episode.
+teardown: reaping leaked worktree process(es) for verify-vi_i4akaa-safety-a1: 39125
+teardown: force-killing leaked worktree process(es) for verify-vi_i4akaa-safety-a1: 39125
+🌳 Worktree returned to pool.
+teardown verify-vi_i4akaa-safety-a1 complete (window scratch-test:fm-verify-vi_i4akaa-safety-a1, worktree <fixture>/pool/.treehouse/safe-cleanup-c3791e/1/safe-cleanup)
+Backlog: verify-vi_i4akaa-safety-a1 just finished (this home keeps no markdown backlog at <fixture>/lab/data/backlog.md). Update <fixture>/lab/data/backlog.md - move verify-vi_i4akaa-safety-a1 to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+Successful teardown returned the pool slot, removed nested scratch and preserved the ignored cache.
+RESULT safe-teardown PASSED
+
+### visible-scratch-teardown
+$ <worktree>/bin/fm-brief.sh verify-vi_i4akaa-old-scout-a1 old-scout --scout
+exit 0
+scaffolded: <fixture>/lab/data/verify-vi_i4akaa-old-scout-a1/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})
+Generated worker brief excerpts
+2. Keep all disposable scratch, lab homes and test output in the worktree's `.fm-scratch/` directory, which Firstmate creates and excludes from Git, or in the system temporary directory.
+Keep deliverable files outside that scratch root; scratch is removed during teardown and must never be force-added to Git.
+$ <worktree>/bin/fm-spawn.sh verify-vi_i4akaa-old-scout-a1 <fixture>/lab/projects/old-scout --backend tmux --harness '/bin/bash <fixture>/worker.sh verify-vi_i4akaa-old-scout-a1' --scout
+exit 0
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/lab
+spawned verify-vi_i4akaa-old-scout-a1 harness=bash kind=scout window=scratch-test:fm-verify-vi_i4akaa-old-scout-a1 worktree=<fixture>/pool/.treehouse/old-scout-a1218d/1/old-scout
+WORKER START verify-vi_i4akaa-old-scout-a1 at <fixture>/pool/.treehouse/old-scout-a1218d/1/old-scout
+$ <worktree>/bin/fm-captain-hold.sh complete verify-vi_i4akaa-old-scout-a1 --none
+exit 0
+complete: verify-vi_i4akaa-old-scout-a1 captain-call inventory reviewed
+$ git -C <fixture>/pool/.treehouse/old-scout-a1218d/1/old-scout check-ignore -q .fm-scratch
+exit 1
+$ git -C <fixture>/pool/.treehouse/old-scout-a1218d/1/old-scout status --porcelain=v1 --untracked-files=all
+exit 0
+?? .fm-scratch/legacy-output
+?? .fm-scratch/verify-vi_i4akaa-old-scout-a1.started
+?? .gitignore
+$ <worktree>/bin/fm-teardown.sh verify-vi_i4akaa-old-scout-a1
+exit 0
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/lab
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 125s ago).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+teardown: reaping leaked worktree process(es) for verify-vi_i4akaa-old-scout-a1: 89665
+teardown: force-killing leaked worktree process(es) for verify-vi_i4akaa-old-scout-a1: 89665
+🌳 Worktree returned to pool.
+teardown verify-vi_i4akaa-old-scout-a1 complete (window scratch-test:fm-verify-vi_i4akaa-old-scout-a1, worktree <fixture>/pool/.treehouse/old-scout-a1218d/1/old-scout)
+Backlog: verify-vi_i4akaa-old-scout-a1 just finished (this home keeps no markdown backlog at <fixture>/lab/data/backlog.md). Update <fixture>/lab/data/backlog.md - move verify-vi_i4akaa-old-scout-a1 to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+scout cleanup removed the visible scratch and retired the task.
+$ <worktree>/bin/fm-brief.sh verify-vi_i4akaa-old-ship-a1 old-ship --mode local-only
+exit 0
+scaffolded: <fixture>/lab/data/verify-vi_i4akaa-old-ship-a1/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+Generated worker brief excerpts
+Keep all disposable scratch, lab homes and test output in the worktree's `.fm-scratch/` directory, which Firstmate creates and excludes from Git, or in the system temporary directory.
+Keep deliverable files outside that scratch root; scratch is removed during teardown and must never be force-added to Git.
+$ <worktree>/bin/fm-spawn.sh verify-vi_i4akaa-old-ship-a1 <fixture>/lab/projects/old-ship --backend tmux --harness '/bin/bash <fixture>/worker.sh verify-vi_i4akaa-old-ship-a1' --mode local-only --yolo off
+exit 0
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/lab
+spawned verify-vi_i4akaa-old-ship-a1 harness=bash kind=ship mode=local-only yolo=off window=scratch-test:fm-verify-vi_i4akaa-old-ship-a1 worktree=<fixture>/pool/.treehouse/old-ship-0e66cf/1/old-ship
+WORKER START verify-vi_i4akaa-old-ship-a1 at <fixture>/pool/.treehouse/old-ship-0e66cf/1/old-ship
+$ git -C <fixture>/pool/.treehouse/old-ship-0e66cf/1/old-ship check-ignore -q .fm-scratch
+exit 1
+$ git -C <fixture>/pool/.treehouse/old-ship-0e66cf/1/old-ship status --porcelain=v1 --untracked-files=all
+exit 0
+?? .fm-scratch/legacy-output
+?? .fm-scratch/verify-vi_i4akaa-old-ship-a1.started
+$ <worktree>/bin/fm-teardown.sh verify-vi_i4akaa-old-ship-a1 --force
+exit 0
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/lab
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 155s ago).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+teardown: reaping leaked worktree process(es) for verify-vi_i4akaa-old-ship-a1: 52796
+teardown: force-killing leaked worktree process(es) for verify-vi_i4akaa-old-ship-a1: 52796
+🌳 Worktree returned to pool.
+teardown verify-vi_i4akaa-old-ship-a1 complete (window scratch-test:fm-verify-vi_i4akaa-old-ship-a1, worktree <fixture>/pool/.treehouse/old-ship-0e66cf/1/old-ship)
+Backlog: verify-vi_i4akaa-old-ship-a1 just finished (this home keeps no markdown backlog at <fixture>/lab/data/backlog.md). Update <fixture>/lab/data/backlog.md - move verify-vi_i4akaa-old-ship-a1 to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+ship cleanup removed the visible scratch and retired the task.
+RESULT visible-scratch-teardown PASSED
+
+### damaged-checkout-teardown
+$ <worktree>/bin/fm-brief.sh verify-vi_i4akaa-damaged-a1 damaged --mode local-only
+exit 0
+scaffolded: <fixture>/lab/data/verify-vi_i4akaa-damaged-a1/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+Generated worker brief excerpts
+Keep all disposable scratch, lab homes and test output in the worktree's `.fm-scratch/` directory, which Firstmate creates and excludes from Git, or in the system temporary directory.
+Keep deliverable files outside that scratch root; scratch is removed during teardown and must never be force-added to Git.
+$ <worktree>/bin/fm-spawn.sh verify-vi_i4akaa-damaged-a1 <fixture>/lab/projects/damaged --backend tmux --harness '/bin/bash <fixture>/worker.sh verify-vi_i4akaa-damaged-a1' --mode local-only --yolo off
+exit 0
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/lab
+spawned verify-vi_i4akaa-damaged-a1 harness=bash kind=ship mode=local-only yolo=off window=scratch-test:fm-verify-vi_i4akaa-damaged-a1 worktree=<fixture>/pool/.treehouse/damaged-1a9176/1/damaged
+WORKER START verify-vi_i4akaa-damaged-a1 at <fixture>/pool/.treehouse/damaged-1a9176/1/damaged
+$ git -C <fixture>/pool/.treehouse/damaged-1a9176/1/damaged rev-parse --is-inside-work-tree
+exit 128
+fatal: not a git repository: <fixture>/missing-gitdir
+$ <worktree>/bin/fm-teardown.sh verify-vi_i4akaa-damaged-a1 --force
+exit 0
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/lab
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 176s ago).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+teardown: reaping leaked worktree process(es) for verify-vi_i4akaa-damaged-a1: 96013
+teardown: force-killing leaked worktree process(es) for verify-vi_i4akaa-damaged-a1: 96013
+🌳 Worktree returned to pool.
+teardown verify-vi_i4akaa-damaged-a1 complete (window scratch-test:fm-verify-vi_i4akaa-damaged-a1, worktree <fixture>/pool/.treehouse/damaged-1a9176/1/damaged)
+Backlog: verify-vi_i4akaa-damaged-a1 just finished (this home keeps no markdown backlog at <fixture>/lab/data/backlog.md). Update <fixture>/lab/data/backlog.md - move verify-vi_i4akaa-damaged-a1 to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+Forced teardown reached Treehouse and retired task with unreadable Git metadata.
+RESULT damaged-checkout-teardown PASSED
+$ tmux -S <fixture>/s kill-server
+exit 0
+Product left an ephemeral task directory at /tmp/fm-verify-vi_i4akaa-tracked-a1
+Product left an ephemeral task directory at /tmp/fm-verify-vi_i4akaa-unignored-a1
+Product left an ephemeral task directory at /tmp/fm-verify-vi_i4akaa-file-a1
+Product left an ephemeral task directory at /tmp/fm-verify-vi_i4akaa-symlink-a1
+Removed disposable project clones, lab home, and Treehouse pool.
+
+Earlier fixture attempt also left this product-created temporary directory outside the workspace boundary:
+/tmp/fm-verify-vy_6nz9vv-tracked-a1
