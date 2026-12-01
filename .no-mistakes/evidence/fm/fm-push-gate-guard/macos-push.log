@@ -1,0 +1,104 @@
+Candidate dfe7e3e9d0188c77d4bc736d95115f0e5445f973
+git version 2.56.1
+
+S1. Direct pushes from a worktree and delivery clone
+$ git -C worker push file://<WORKTREE>/.v/native2/fork.git HEAD:refs/heads/url
+fm-git-push-guard: refused: file://<WORKTREE>/.v/native2/fork.git is not a no-mistakes gate; a mode=no-mistakes task publishes only through its gate. Use 'git push no-mistakes <branch>' or 'no-mistakes axi run'. A direct push leaves the pull request head without a matching pipeline attestation. If the gate is blocked, report the block
+error: failed to push some refs to 'file://<WORKTREE>/.v/native2/fork.git'
+exit=1
+fork.git refs/heads/url absent
+$ git -C worker push ../fork.git HEAD:refs/heads/plain
+fm-git-push-guard: refused: ../fork.git is not a no-mistakes gate; a mode=no-mistakes task publishes only through its gate. Use 'git push no-mistakes <branch>' or 'no-mistakes axi run'. A direct push leaves the pull request head without a matching pipeline attestation. If the gate is blocked, report the block
+error: failed to push some refs to '../fork.git'
+exit=1
+fork.git refs/heads/plain absent
+$ env git -c push.default=current -C delivery push fork HEAD:refs/heads/clone
+fm-git-push-guard: refused: ../fork.git is not a no-mistakes gate; a mode=no-mistakes task publishes only through its gate. Use 'git push no-mistakes <branch>' or 'no-mistakes axi run'. A direct push leaves the pull request head without a matching pipeline attestation. If the gate is blocked, report the block
+error: failed to push some refs to '../fork.git'
+exit=1
+fork.git refs/heads/clone absent
+$ git -C worker push misleading HEAD:refs/heads/misleading
+fm-git-push-guard: refused: ../fork.git is not a no-mistakes gate; a mode=no-mistakes task publishes only through its gate. Use 'git push no-mistakes <branch>' or 'no-mistakes axi run'. A direct push leaves the pull request head without a matching pipeline attestation. If the gate is blocked, report the block
+error: failed to push some refs to '../fork.git'
+exit=1
+fork.git refs/heads/misleading absent
+
+S2. Gate submission by name and plain path
+$ git -C worker push -o no-mistakes.intent=synthetic no-mistakes HEAD:refs/heads/named
+To ../gate.git
+ * [new branch]      HEAD -> named
+exit=0
+gate.git refs/heads/named = 6baa4ba9522868a77f4b599c4cfba5f963f53a09
+$ git -C worker push <WORKTREE>/.v/native2/gate.git HEAD:refs/heads/absolute
+To <WORKTREE>/.v/native2/gate.git
+ * [new branch]      HEAD -> absolute
+exit=0
+gate.git refs/heads/absolute = 6baa4ba9522868a77f4b599c4cfba5f963f53a09
+$ git -C worker push ../gate.git HEAD:refs/heads/relative
+To ../gate.git
+ * [new branch]      HEAD -> relative
+exit=0
+gate.git refs/heads/relative = 6baa4ba9522868a77f4b599c4cfba5f963f53a09
+
+S3. Git destination spellings that could select another repository
+$ git -C worker push file://<WORKTREE>/.v/native2/gate%41.git HEAD:refs/heads/encoded
+fm-git-push-guard: refused: file://<WORKTREE>/.v/native2/gate%41.git is not a no-mistakes gate; a mode=no-mistakes task publishes only through its gate. Use 'git push no-mistakes <branch>' or 'no-mistakes axi run'. A direct push leaves the pull request head without a matching pipeline attestation. If the gate is blocked, report the block
+error: failed to push some refs to 'file://<WORKTREE>/.v/native2/gate%41.git'
+exit=1
+gateA.git refs/heads/encoded absent
+$ git -C worker push ../gate.git HEAD:refs/heads/nested
+fm-git-push-guard: refused: ../gate.git is not a no-mistakes gate; a mode=no-mistakes task publishes only through its gate. Use 'git push no-mistakes <branch>' or 'no-mistakes axi run'. A direct push leaves the pull request head without a matching pipeline attestation. If the gate is blocked, report the block
+error: failed to push some refs to '../gate.git'
+exit=1
+gate.git/.git refs/heads/nested absent
+$ git -C worker push ../sibling HEAD:refs/heads/sibling
+fm-git-push-guard: refused: ../sibling is not a no-mistakes gate; a mode=no-mistakes task publishes only through its gate. Use 'git push no-mistakes <branch>' or 'no-mistakes axi run'. A direct push leaves the pull request head without a matching pipeline attestation. If the gate is blocked, report the block
+error: failed to push some refs to '../sibling'
+exit=1
+sibling refs/heads/sibling absent
+Unguarded controls with separate synthetic refs show which receiver Git opens.
+$ env -u GIT_CONFIG_COUNT git -C worker push file://<WORKTREE>/.v/native2/gate%41.git HEAD:refs/heads/encoded-control
+To file://<WORKTREE>/.v/native2/gate%41.git
+ * [new branch]      HEAD -> encoded-control
+exit=0
+gateA.git refs/heads/encoded-control = 6baa4ba9522868a77f4b599c4cfba5f963f53a09
+$ env -u GIT_CONFIG_COUNT git -C worker push ../gate.git HEAD:refs/heads/nested-control
+To ../gate.git
+ * [new branch]      HEAD -> nested-control
+exit=0
+gate.git/.git refs/heads/nested-control = 6baa4ba9522868a77f4b599c4cfba5f963f53a09
+$ git -C worker push file://<WORKTREE>/.v/native2/ordinary-gate.git HEAD:refs/heads/file-scheme
+fm-git-push-guard: refused: file://<WORKTREE>/.v/native2/ordinary-gate.git is not a no-mistakes gate; a mode=no-mistakes task publishes only through its gate. Use 'git push no-mistakes <branch>' or 'no-mistakes axi run'. A direct push leaves the pull request head without a matching pipeline attestation. If the gate is blocked, report the block
+error: failed to push some refs to 'file://<WORKTREE>/.v/native2/ordinary-gate.git'
+exit=1
+ordinary-gate.git refs/heads/file-scheme absent
+
+S4. Gate publishes from a linked gate worktree
+$ git -C worker push ../ordinary-gate.git HEAD:refs/heads/publish
+To ../ordinary-gate.git
+ * [new branch]      HEAD -> publish
+exit=0
+$ git -C published push file://<WORKTREE>/.v/native2/fork.git HEAD:refs/heads/published
+To file://<WORKTREE>/.v/native2/fork.git
+ * [new branch]      HEAD -> published
+exit=0
+fork.git refs/heads/published = 6baa4ba9522868a77f4b599c4cfba5f963f53a09
+
+S5. Project pre-push hook receives refs and its veto survives
+$ git -C worker push ../ordinary-gate.git HEAD:refs/heads/hook-ok
+To ../ordinary-gate.git
+ * [new branch]      HEAD -> hook-ok
+exit=0
+ordinary-gate.git refs/heads/hook-ok = 6baa4ba9522868a77f4b599c4cfba5f963f53a09
+HEAD 6baa4ba9522868a77f4b599c4cfba5f963f53a09 refs/heads/hook-ok 0000000000000000000000000000000000000000
+$ git -C worker push ../ordinary-gate.git HEAD:refs/heads/hook-veto
+Synthetic project hook vetoed the push
+error: failed to push some refs to '../ordinary-gate.git'
+exit=1
+ordinary-gate.git refs/heads/hook-veto absent
+$ git -C worker push fork HEAD:refs/heads/no-chain
+fm-git-push-guard: refused: ../fork.git is not a no-mistakes gate; a mode=no-mistakes task publishes only through its gate. Use 'git push no-mistakes <branch>' or 'no-mistakes axi run'. A direct push leaves the pull request head without a matching pipeline attestation. If the gate is blocked, report the block
+error: failed to push some refs to '../fork.git'
+exit=1
+fork.git refs/heads/no-chain absent
+Project hook was skipped after the guard rejected a fork push.

@@ -1,0 +1,101 @@
+<WORKTREE>/.v/m
+Candidate dfe7e3e9d0188c77d4bc736d95115f0e5445f973
+tmux 3.8
+v3.1.8
+
+S8. Real worker panes select push policy by delivery mode
+$ fm-spawn.sh gated alpha --backend tmux --mode no-mistakes --yolo off [raw Bash worker]
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <WORKTREE>/.v/m
+spawned gated harness=bash kind=ship mode=no-mistakes yolo=off window=primary:fm-gated worktree=<WORKTREE>/.v/treehouse/.treehouse/alpha-a4ceb9/1/alpha
+gated [%1] $ git push origin HEAD:refs/heads/blocked
+fm-git-push-guard: refused: <WORKTREE>/.v/m/alpha.git is not a no-mistakes gate; a mode=no-mistakes task publishes only through its gate. Use 'git push no-mistakes <branch>' or 'no-mistakes axi run'. A direct push leaves the pull request head without a matching pipeline attestation. If the gate is blocked, report the block
+error: failed to push some refs to '<WORKTREE>/.v/m/alpha.git'
+exit=1
+alpha.git refs/heads/blocked = absent
+gated [%1] $ git push '<WORKTREE>/.v/m/gate.git' HEAD:refs/heads/gated
+To <WORKTREE>/.v/m/gate.git
+ * [new branch]      HEAD -> gated
+exit=0
+gate.git refs/heads/gated = c297f9996f97cb07edba5b35a91b6f4187fb036a
+gated [%1] $ git commit --allow-empty -m 'synthetic change' -m 'Co-authored-by: Claude <noreply@anthropic.com>' && git log -1 --format=%B
+[detached HEAD 1216bed] synthetic change
+synthetic change
+
+Co-authored-by: Claude <noreply@anthropic.com>
+
+exit=0
+$ fm-spawn.sh forgejo bravo --backend tmux --mode no-mistakes --yolo off [raw Bash worker]
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <WORKTREE>/.v/m
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 14s ago).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision according to the session-start block for this harness; do not use shell &.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+spawned forgejo harness=bash kind=ship mode=no-mistakes yolo=off window=primary:fm-forgejo worktree=<WORKTREE>/.v/treehouse/.treehouse/bravo-89ed56/1/bravo
+forgejo [%2] $ git push origin HEAD:refs/heads/blocked
+fm-git-push-guard: refused: <WORKTREE>/.v/m/bravo.git is not a no-mistakes gate; a mode=no-mistakes task publishes only through its gate. Use 'git push no-mistakes <branch>' or 'no-mistakes axi run'. A direct push leaves the pull request head without a matching pipeline attestation. If the gate is blocked, report the block
+error: failed to push some refs to '<WORKTREE>/.v/m/bravo.git'
+exit=1
+bravo.git refs/heads/blocked = absent
+forgejo [%2] $ git push '<WORKTREE>/.v/m/gate.git' HEAD:refs/heads/forgejo
+To <WORKTREE>/.v/m/gate.git
+ * [new branch]      HEAD -> forgejo
+exit=0
+gate.git refs/heads/forgejo = c297f9996f97cb07edba5b35a91b6f4187fb036a
+$ fm-spawn.sh gerrit charlie --backend tmux --mode no-mistakes --yolo off [raw Bash worker]
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <WORKTREE>/.v/m
+WARNING: watcher still down (same stale episode; last beat: 27s ago, grace 300s) - full banner already printed this episode.
+spawned gerrit harness=bash kind=ship mode=no-mistakes yolo=off window=primary:fm-gerrit worktree=<WORKTREE>/.v/treehouse/.treehouse/charlie-ab3333/1/charlie
+gerrit [%3] $ git push origin HEAD:refs/for/main
+To <WORKTREE>/.v/m/charlie.git
+ * [new reference]   HEAD -> refs/for/main
+exit=0
+charlie.git refs/for/main = 13f004121990a85504f6f400546f4471a24de568
+$ fm-spawn.sh direct delta --backend tmux --mode direct-PR --yolo off [raw Bash worker]
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <WORKTREE>/.v/m
+WARNING: watcher still down (same stale episode; last beat: 38s ago, grace 300s) - full banner already printed this episode.
+spawned direct harness=bash kind=ship mode=direct-PR yolo=off window=primary:fm-direct worktree=<WORKTREE>/.v/treehouse/.treehouse/delta-d4baf0/1/delta
+direct [%4] $ git push origin HEAD:refs/heads/direct
+To <WORKTREE>/.v/m/delta.git
+ * [new branch]      HEAD -> direct
+exit=0
+delta.git refs/heads/direct = 13f004121990a85504f6f400546f4471a24de568
+
+S9. In-place promotion protects the same worker pane or leaves the task a scout
+$ fm-spawn.sh scout alpha --backend tmux --scout [raw Bash worker]
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <WORKTREE>/.v/m
+WARNING: watcher still down (same stale episode; last beat: 49s ago, grace 300s) - full banner already printed this episode.
+spawned scout harness=bash kind=scout window=primary:fm-scout worktree=<WORKTREE>/.v/treehouse/.treehouse/alpha-a4ceb9/2/alpha
+scout [%5] $ git push origin HEAD:refs/heads/before-promotion
+To <WORKTREE>/.v/m/alpha.git
+ * [new branch]      HEAD -> before-promotion
+exit=0
+alpha.git refs/heads/before-promotion = c297f9996f97cb07edba5b35a91b6f4187fb036a
+$ fm-promote.sh scout --mode no-mistakes --yolo off
+WARNING: watcher still down (same stale episode; last beat: 59s ago, grace 300s) - full banner already printed this episode.
+promoted scout to ship mode=no-mistakes yolo=off (teardown protection restored)
+wrote ship instructions for mode=no-mistakes: <WORKTREE>/.v/m/data/scout/ship-instructions.md
+next: FM_HOME=<WORKTREE>/.v/m bin/fm-send.sh fm-scout "$(cat <WORKTREE>/.v/m/data/scout/ship-instructions.md)"
+kind=ship
+scout [%5] $ git push origin HEAD:refs/heads/after-promotion
+fm-git-push-guard: refused: <WORKTREE>/.v/m/alpha.git is not a no-mistakes gate; a mode=no-mistakes task publishes only through its gate. Use 'git push no-mistakes <branch>' or 'no-mistakes axi run'. A direct push leaves the pull request head without a matching pipeline attestation. If the gate is blocked, report the block
+error: failed to push some refs to '<WORKTREE>/.v/m/alpha.git'
+exit=1
+alpha.git refs/heads/after-promotion = absent
+scout [%5] $ git push '<WORKTREE>/.v/m/gate.git' HEAD:refs/heads/promoted
+To <WORKTREE>/.v/m/gate.git
+ * [new branch]      HEAD -> promoted
+exit=0
+gate.git refs/heads/promoted = c297f9996f97cb07edba5b35a91b6f4187fb036a
+$ fm-spawn.sh nohooks bravo --backend tmux --scout [raw Bash worker]
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <WORKTREE>/.v/m
+WARNING: watcher still down (same stale episode; last beat: 64s ago, grace 300s) - full banner already printed this episode.
+spawned nohooks harness=bash kind=scout window=primary:fm-nohooks worktree=<WORKTREE>/.v/treehouse/.treehouse/bravo-89ed56/2/bravo
+$ fm-promote.sh nohooks --mode no-mistakes --yolo off
+WARNING: watcher still down (same stale episode; last beat: 72s ago, grace 300s) - full banner already printed this episode.
+error: promotion to no-mistakes is refused: this scout was launched without the per-task Git hooksPath; spawn a fresh ship task so its gate push guard reaches the worker
+exit=1
+kind=scout
+Refused promotion left the original scout brief and metadata intact.
