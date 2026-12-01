@@ -1,0 +1,51 @@
+Candidate 176dfc3e6f9cb9e76425df29eb2d77ea2ae5b32e
+Local runtime: tmux 3.8
+v3.1.8
+git version 2.56.1
+
+Ship and scout launched with a harmless sleep command in one disposable tmux session and a private Treehouse pool.
+spawned live-ship harness=sleep kind=ship mode=local-only yolo=off window=primary:fm-live-ship worktree=<private pool>/1/sample
+spawned live-scout harness=sleep kind=scout window=primary:fm-live-scout worktree=<private pool>/2/sample
+
+Observed in each isolated copy after adding an arbitrarily named lab marker and nested Git repository:
+$ git check-ignore -v -- <lab marker>
+Project Git info/exclude selected the rooted /.fm-scratch/ rule.
+$ git status --porcelain --untracked-files=all
+?? src/.fm-scratch/deliverable.txt
+$ git add -A; git diff --cached --name-only
+src/.fm-scratch/deliverable.txt
+
+$ bin/fm-teardown.sh live-ship  # before landing
+Exit 1.
+REFUSED: worktree <private pool>/1/sample has uncommitted changes.
+uncommitted changes present (untracked-only leftovers)
+  src/.fm-scratch/deliverable.txt
+The deliverable, lab marker, and task record still existed after refusal.
+
+$ bin/fm-teardown.sh live-ship  # after local fast-forward
+Exit 0.
+🌳 Worktree returned to pool.
+teardown live-ship complete (window primary:fm-live-ship, worktree <private pool>/1/sample)
+Verified the scratch root and task record were gone, the unrelated ignored cache remained, and main contained the deliverable.
+
+$ bin/fm-teardown.sh live-scout --force  # promoted task with a negated scratch ignore
+Git status before teardown showed ?? .fm-scratch/. Exit 0.
+🌳 Worktree returned to pool.
+teardown live-scout complete (window primary:fm-live-scout, worktree <private pool>/2/sample)
+Verified the visible scratch directory and task record were gone.
+
+$ bin/fm-teardown.sh legacy-git --force  # scout with a deliberately broken Git pointer
+Exit 0.
+🌳 Worktree returned to pool.
+teardown legacy-git complete (window primary:fm-legacy-git, worktree <private pool>/1/sample)
+The task record was retired. The unreadable copy retained its scratch on disk after Treehouse reported return.
+
+$ bin/fm-spawn.sh collision-track ... --mode local-only --yolo off
+Exit 1.
+error: <private pool>/1/sample/.fm-scratch is tracked, linked or not a directory; refusing to reserve worker scratch
+The tracked fixture bytes remained and there was no task record or worker command.
+
+$ bin/fm-spawn.sh collision-override ... --mode local-only --yolo off
+Exit 1.
+error: cannot create and Git-exclude <private pool>/1/sample/.fm-scratch; refusing to launch with visible worker scratch
+The negated ignore rule remained and there was no task record or worker command. Both refusal cases left an idle shell window. I closed those windows and stopped the disposable server.

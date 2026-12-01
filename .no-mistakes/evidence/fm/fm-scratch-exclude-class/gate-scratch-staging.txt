@@ -1,0 +1,17 @@
+Git linked gate fixture has no worker-local exclude entry.
+Created an actual Firstmate lab marker, a 26 MiB bundle, and 63 nested test files.
+
+$ git check-ignore -v -- <three disposable paths>
+.gitignore:6:/.fm-scratch/	.fm-scratch/.phase-brief-3103/.fm-lab-home
+.gitignore:6:/.fm-scratch/	.fm-scratch/worker chosen name/bundle.bin
+.gitignore:6:/.fm-scratch/	.fm-scratch/nested-repo/test-1
+
+$ git status --porcelain --untracked-files=all
+?? src/.fm-scratch/deliverable.txt
+
+$ git add -A
+$ git diff --cached --name-only
+src/.fm-scratch/deliverable.txt
+
+$ git diff-tree --no-commit-id --name-only -r HEAD
+src/.fm-scratch/deliverable.txt

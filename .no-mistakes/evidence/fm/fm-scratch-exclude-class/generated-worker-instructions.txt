@@ -1,0 +1,25 @@
+Candidate 176dfc3e6f9cb9e76425df29eb2d77ea2ae5b32e
+
+Rendered fresh briefs and the promoted worker contract:
+data/live-scout/ship-instructions.md:25:Keep all disposable scratch, lab homes and test output in the worktree's `.fm-scratch/` directory, which Firstmate creates and excludes from Git, or in the system temporary directory.
+data/live-scout/ship-instructions.md:26:Keep deliverable files outside that scratch root; scratch is removed during teardown and must never be force-added to Git.
+data/live-scout/ship-instructions.md:35:Delivery contract: mode=local-only
+data/live-scout/brief.md:23:2. Keep all disposable scratch, lab homes and test output in the worktree's `.fm-scratch/` directory, which Firstmate creates and excludes from Git, or in the system temporary directory.
+data/live-scout/brief.md:24:Keep deliverable files outside that scratch root; scratch is removed during teardown and must never be force-added to Git.
+data/live-scout/brief.md:114:Keep all disposable scratch, lab homes and test output in the worktree's `.fm-scratch/` directory, which Firstmate creates and excludes from Git, or in the system temporary directory.
+data/live-scout/brief.md:115:Keep deliverable files outside that scratch root; scratch is removed during teardown and must never be force-added to Git.
+data/live-scout/brief.md:124:Delivery contract: mode=local-only
+data/live-ship/brief.md:27:   Keep all disposable scratch, lab homes and test output in the worktree's `.fm-scratch/` directory, which Firstmate creates and excludes from Git, or in the system temporary directory.
+data/live-ship/brief.md:28:Keep deliverable files outside that scratch root; scratch is removed during teardown and must never be force-added to Git.
+data/live-ship/brief.md:97:Delivery contract: mode=local-only
+data/live-direct/brief.md:27:   Keep all disposable scratch, lab homes and test output in the worktree's `.fm-scratch/` directory, which Firstmate creates and excludes from Git, or in the system temporary directory.
+data/live-direct/brief.md:28:Keep deliverable files outside that scratch root; scratch is removed during teardown and must never be force-added to Git.
+data/live-direct/brief.md:97:Delivery contract: mode=direct-PR
+data/live-nm/brief.md:28:   Keep all disposable scratch, lab homes and test output in the worktree's `.fm-scratch/` directory, which Firstmate creates and excludes from Git, or in the system temporary directory.
+data/live-nm/brief.md:29:Keep deliverable files outside that scratch root; scratch is removed during teardown and must never be force-added to Git.
+data/live-nm/brief.md:100:Delivery contract: mode=no-mistakes
+
+$ bin/fm-promote.sh live-scout --mode local-only --yolo off
+promoted live-scout to ship mode=local-only yolo=off (teardown protection restored)
+next: FM_HOME=<lab> bin/fm-send.sh fm-live-scout "$(cat <lab>/data/live-scout/ship-instructions.md)"
+Verified the scratch rule matches in the send-ready instructions and the persisted relaunch brief.
