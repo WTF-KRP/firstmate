@@ -1,0 +1,31 @@
+Candidate: 60fa2b4bfdafc90426ac4e08d4848e5c346d582a
+Historical agy: 1.5.15
+FM_TEST_BEGIN 2026-12-06T20:40:48Z tests/fm-agy-signals-live-e2e.test.sh family=live-harness-optin expected_gate_skip=live-capability
+not ok - fm_busy_agy_tail_busy never matched the real agy turn in flight
+Last agy pane capture (tail, redacted):
+Welcome to Antigravity CLI!
+
+Choose your color scheme:        ╭─────────────────────────────────────────────╮
+                                 │ > you: add a greeting function		│
+  > terminal                     │                                             │
+    light                        │   Here's the change:                        │
+    solarized light              │                                             │
+    colorblind-friendly light    │   3     import "fmt"                        │
+    dark                         │   4                                         │
+    solarized dark               │   5  -  func main() {			│
+    colorblind-friendly dark     │   5  +  func greet(name string) {           │
+    tokyo night                  │   6  +      fmt.Printf("Hello, %s!\n", name)│
+                                 │   7     }                                   │
+                                 │                                             │
+                                 │   ▾ Thought Process                         │
+                                 │     I need to add a greeting function. I'll │
+                                 │   ⚙ tool: write_file main.go			│
+                                 │   ◉ task: Implementing greeting             │
+                                 ╰─────────────────────────────────────────────╯
+
+    [Next]
+
+  ↑/↓ Navigate · enter Confirm
+                                                     auto · Gemini 4 Neon · high
+FM_TEST_END 2026-12-06T20:46:59Z tests/fm-agy-signals-live-e2e.test.sh exit=1 duration_ms=371521 gate_skip=false
+Runner exit: 1

@@ -1,0 +1,19 @@
+agy 1.5.15 models under the exact signals guard HOME returned exit 0.
+The staged HOME had a login keychain symlink and no antigravity-oauth-token file.
+gemini-4-neon-high	Gemini 4 Neon (High)
+gemini-4-neon-xhigh	Gemini 4 Neon (XHigh)
+gemini-4-neon-medium	Gemini 4 Neon (Medium)
+gemini-4-neon-low	Gemini 4 Neon (Low)
+The retrieved catalog omits the signals guard model, gemini-3.8-flash-low.
+
+Synthetic source HOME staged through agy_live_stage_home.
+Target settings preserve colorScheme only. The fixture trust entry, custom model and API key are absent.
+All three legacy login fixture files match byte for byte. The macOS keychain entry is a symbolic link.
+
+Last six lines of the forty-line redacted output:
+Model selection failed. Choose a listed model.
+Visit [URL omitted]
+Authorization: Bearer [credential omitted]
+[credential field omitted]
+oauth [credential omitted]
+opaque-value [opaque value omitted]

@@ -1,0 +1,77 @@
+candidate=60fa2b4bfdafc90426ac4e08d4848e5c346d582a
+agy=1.5.15
+Private tmux primary grid: 120x40
+
+Vendor control, model=gemini-4-neon-high effort=low, exit=1
+error: invalid model selection (--model "gemini-4-neon-high" --effort "low"): --model gemini-4-neon-high conflicts with --effort=low
+
+Fresh-home TUI before spawn:
+Choose your color scheme:        ╭─────────────────────────────────────────────────────────────╮
+
+Catalog rows for the cases under test:
+gemini-4-neon-high	Gemini 4 Neon (High)
+gemini-4-neon-xhigh	Gemini 4 Neon (XHigh)
+gemini-4-neon-medium	Gemini 4 Neon (Medium)
+gemini-4-neon-low	Gemini 4 Neon (Low)
+gemini-pro-orchestrator	Orchestrator (Carbon)
+
+fm-spawn.sh catalog-family <synthetic project> --scout --backend tmux --harness agy --model gemini-4-neon-high --effort low
+Launch script flags after real dispatch: --model 'gemini-4-neon-high'
+Worker pane output during startup:
+  > [x] Yes, I agree to help improve Antigravity CLI by allowing
+      subject to the Google Antigravity CLI Terms of Service
+      - Terms of Service: [URL omitted]
+Expected behavior: catalog siblings select the model with no separate effort flag
+Spawn exit: 1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <disposable lab>/spawn-verified-home
+error: agy did not start processing its brief in the pre-trusted worktree in window primary:fm-catalog-family; inspect window primary:fm-catalog-family
+warning: leaving task catalog-family's slot claim on <disposable lab>/treehouse-verified/.treehouse/synthetic-d40100/1/synthetic in place; the Treehouse project lock is no longer held, so the next spawn's claim replaces it
+No worker pane was created or retained.
+failed [at=1796589686]: agy did not start processing its brief in the pre-trusted worktree in window primary:fm-catalog-family
+
+fm-spawn.sh catalog-single <synthetic project> --scout --backend tmux --harness agy --model gemini-pro-orchestrator --effort low
+Launch script flags after real dispatch: --model 'gemini-pro-orchestrator' --effort 'low'
+Worker pane output during startup:
+  > [x] Yes, I agree to help improve Antigravity CLI by allowing
+      subject to the Google Antigravity CLI Terms of Service
+      - Terms of Service: [URL omitted]
+Expected behavior: a model without catalog effort siblings is launched with effort low
+Spawn exit: 1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <disposable lab>/spawn-verified-home
+error: agy did not start processing its brief in the pre-trusted worktree in window primary:fm-catalog-single; inspect window primary:fm-catalog-single
+warning: leaving task catalog-single's slot claim on <disposable lab>/treehouse-verified/.treehouse/synthetic-d40100/2/synthetic in place; the Treehouse project lock is no longer held, so the next spawn's claim replaces it
+No worker pane was created or retained.
+failed [at=1796589721]: agy did not start processing its brief in the pre-trusted worktree in window primary:fm-catalog-single
+
+fm-spawn.sh catalog-offline <synthetic project> --scout --backend tmux --harness agy --model gemini-4-neon-high --effort low
+Launch script flags after real dispatch: --model 'gemini-4-neon-high' --effort 'low'
+Worker pane output during startup:
+  > [x] Yes, I agree to help improve Antigravity CLI by allowing
+      subject to the Google Antigravity CLI Terms of Service
+      - Terms of Service: [URL omitted]
+Expected behavior: a blocked catalog keeps effort low and warns before launch
+Spawn exit: 1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <disposable lab>/spawn-verified-home
+notice: 'agy models' listing is unreachable (exit 1); launching with --model 'gemini-4-neon-high' unvalidated
+error: agy did not start processing its brief in the pre-trusted worktree in window primary:fm-catalog-offline; inspect window primary:fm-catalog-offline
+warning: leaving task catalog-offline's slot claim on <disposable lab>/treehouse-verified/.treehouse/synthetic-d40100/3/synthetic in place; the Treehouse project lock is no longer held, so the next spawn's claim replaces it
+No worker pane was created or retained.
+failed [at=1796589765]: agy did not start processing its brief in the pre-trusted worktree in window primary:fm-catalog-offline
+
+The offline trial used macOS sandbox-exec to deny IP network access to the fm-spawn process. The private tmux daemon remained outside the network restriction.
+
+Positive vendor control using the emitted model arguments:
+agy 1.5.15 --model gemini-4-neon-high --settings <lab-settings> -p <synthetic marker prompt>
+Exit: 0
+CATALOG_TEST_OK
+
+Unknown ID check with installed agy 1.5.25:
+fm-spawn.sh catalog-unknown <synthetic project> --scout --backend tmux --harness agy --model firstmate-lab-unknown-model --effort low
+Expected behavior: reachable catalog refuses the unknown ID before a pane exists
+Spawn exit: 1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <disposable lab>/spawn-home
+error: agy model 'firstmate-lab-unknown-model' is not listed by 'agy models'; choose a listed id or omit --model
+No worker pane was created or retained.
+
+Verified artifact source: https://raw.githubusercontent.com/Homebrew/homebrew-cask/3ef831b89/Casks/a/antigravity-cli.rb
+Vendor archive SHA-256: 9e25108f3ea70cc6c846d88b9397456d13ae472a010016c3d625eb3fe99afc3a
