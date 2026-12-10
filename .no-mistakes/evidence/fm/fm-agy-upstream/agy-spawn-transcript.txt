@@ -1,0 +1,44 @@
+Candidate 15b2d166b51e6d6a5eed14d89b79fbdf2f009638
+Antigravity CLI 1.5.25 (macOS, private tmux, synthetic project)
+
+$ agy models (from the staged lab HOME, exit 0)
+gemini-4-neon-high	Gemini 4 Neon (High)
+gemini-4-neon-xhigh	Gemini 4 Neon (XHigh)
+gemini-4-neon-medium	Gemini 4 Neon (Medium)
+gemini-4-neon-low	Gemini 4 Neon (Low)
+gemini-pro-orchestrator	Orchestrator (Carbon)
+
+$ agy -p SYNTHETIC_PROMPT --model gemini-4-neon-high --effort low (exit 1)
+error: invalid model selection (--model "gemini-4-neon-high" --effort "low"): --model gemini-4-neon-high conflicts with --effort=low
+
+Actual tmux worker arguments from ps on each lab pane tty
+
+$ bin/fm-spawn.sh neon-proof SYNTHETIC_PROJECT --scout --harness agy --backend tmux --model gemini-4-neon-high --effort low
+Spawn exit 1
+Running agy argv: --model gemini-4-neon-high --dangerously-skip-permissions
+error: agy did not start processing its brief in the pre-trusted worktree in window agyargv:fm-neon-proof; inspect window agyargv:fm-neon-proof
+Welcome to Antigravity CLI!
+Choose your color scheme:        ╭─────────────────────────────────────────────────────────────╮
+                                                                                                 auto · Gemini 4 Neon · high
+
+$ bin/fm-spawn.sh singleton-proof SYNTHETIC_PROJECT --scout --harness agy --backend tmux --model gemini-pro-orchestrator --effort low
+Spawn exit 1
+Running agy argv: --model gemini-pro-orchestrator --effort low --dangerously-skip-permissions
+error: agy did not start processing its brief in the pre-trusted worktree in window agyargv:fm-singleton-proof; inspect window agyargv:fm-singleton-proof
+Welcome to Antigravity CLI!
+Choose your color scheme:        ╭─────────────────────────────────────────────────────────────╮
+                                                                                                 auto · Gemini 4 Neon · high
+
+$ HOME=EMPTY_LAB_HOME bin/fm-spawn.sh catalog-down SYNTHETIC_PROJECT --scout --harness agy --backend tmux --model gemini-4-neon-low --effort low
+notice: 'agy models' listing is unreachable (exit 1); launching with --model 'gemini-4-neon-low' unvalidated
+Running agy argv: --model gemini-4-neon-low --effort low --dangerously-skip-permissions
+
+$ bin/fm-spawn.sh unlisted SYNTHETIC_PROJECT --scout --harness agy --backend tmux --model fixture-unlisted-model --effort low
+Spawn exit 1
+error: agy model 'fixture-unlisted-model' is not listed by 'agy models'; choose a listed id or omit --model
+tmux list-windows after refusal: bash
+
+Interactive completion boundary
+Selected the displayed default color scheme in the disposable worker HOME.
+Terms of Service & Data Use
+The interactive turn remained behind setup. The readiness timeout is recorded above.

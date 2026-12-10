@@ -1,0 +1,63 @@
+Candidate 15b2d166b51e6d6a5eed14d89b79fbdf2f009638
+Antigravity CLI 1.5.25 (macOS, disposable homes, synthetic settings and prompts)
+
+$ agy models (from the empty lab HOME, exit 1)
+Fetching available models...
+Error: Please sign in to view available models. Launch the CLI without arguments to sign in.
+
+$ agy_live_stage_home STAGED_LAB_HOME (using synthetic settings and the login keychain link)
+Staged login keychain link exists.
+{"colorScheme":"dark"}
+
+$ agy models (from the staged lab HOME, exit 0)
+Fetching available models...
+gemini-4-neon-high	Gemini 4 Neon (High)
+gemini-4-neon-xhigh	Gemini 4 Neon (XHigh)
+gemini-4-neon-medium	Gemini 4 Neon (Medium)
+gemini-4-neon-low	Gemini 4 Neon (Low)
+
+$ FM_AGY_PRIMARY_LIVE=1 FM_AGY_LIVE_MODEL=gemini-4-neon-high bash tests/fm-agy-primary-live-e2e.test.sh
+ok - agy primary live: SessionStart hook acquires lock and injects digest into live model context
+ok - agy primary live: PreToolUse --agy deny blocks a direct watcher command
+
+The first run then hit the workspace socket length limit. A retry using the guard’s ordinary short temp location emitted the following (exit 1).
+ok - agy primary live: SessionStart hook acquires lock and injects digest into live model context
+not ok - live agy never reported the watcher command as blocked
+agy output (exit 3, tail, redacted):
+error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 49h47m54s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 49h47m54s.","status":"RESOURCE_EXHAUSTED","error_code":429,"code_kind":"http","retryable":true,"error_id":"[opaque value omitted]"}
+
+$ FM_AGY_PRIMARY_LIVE=1 FM_AGY_LIVE_MODEL=SYNTHETIC_URL bash tests/fm-agy-primary-live-e2e.test.sh (exit 1)
+not ok - agy 1.5.25 SessionStart did not acquire the isolated home lock
+agy output (exit 1, tail, redacted):
+error: invalid model selection (--model "[URL omitted] --effort ""): model [URL omitted] is not recognized as a known model or custom model in settings
+Available models:
+  Gemini 4 Neon (High)
+
+$ FM_AGY_SIGNALS_LIVE=1 bash tests/fm-agy-signals-live-e2e.test.sh (exit 1)
+not ok - fm_busy_agy_tail_busy never matched the real agy turn in flight
+Last agy pane capture (tail, redacted):
+Welcome to Antigravity CLI!
+
+Choose your color scheme:        ╭─────────────────────────────────────────────╮
+                                 │ > you: add a greeting function		│
+  > terminal                     │                                             │
+    light                        │   Here's the change:                        │
+    solarized light              │                                             │
+    colorblind-friendly light    │   3     import "fmt"                        │
+    dark                         │   4                                         │
+    solarized dark               │   5  -  func main() {			│
+    colorblind-friendly dark     │   5  +  func greet(name string) {           │
+    tokyo night                  │   6  +      fmt.Printf("Hello, %s!\n", name)│
+                                 │   7     }                                   │
+                                 │                                             │
+                                 │   ▾ Thought Process                         │
+                                 │     I need to add a greeting function. I'll │
+                                 │   ⚙ tool: write_file main.go			│
+                                 │   ◉ task: Implementing greeting             │
+                                 ╰─────────────────────────────────────────────╯
+
+    [Next]
+
+  ↑/↓ Navigate · enter Confirm
+                                                     auto · Gemini 4 Neon · high
