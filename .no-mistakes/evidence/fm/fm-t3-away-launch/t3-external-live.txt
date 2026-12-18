@@ -1,0 +1,129 @@
+a60e50278269a609c74be7ec55f0b1574f66650c
+t3 v0.1.0
+codex-cli 0.178.0
+{"ok":true,"origin":"http://127.0.0.1:51794","access":"full-access","expiresAt":"2027-01-17T00:00:50.011Z","daysLeft":30,"environmentId":"417be033-dacd-417f-b131-20bc7e6bc71d","serverVersion":"0.1.0","recordedServerVersion":"0.1.0","telemetry":"off"}
+
+$ bin/fm-afk-launch.sh run-external (fresh lab home)
+fm-afk-launch: run-external requires the T3 record written by prepare-external
+exit=1
+state entries after refusal: none
+
+Primary mcp:b66f7f5d-22ea-42b3-9ad3-c87a081fd626 and unrelated thread mcp:1aca1fd4-aa50-4771-b2d2-9806d5cbc48a
+{"ok":true,"threadId":"mcp:b66f7f5d-22ea-42b3-9ad3-c87a081fd626","exists":true,"archived":false,"status":"idle","activeRunId":null,"pendingRequestCount":0,"worktreePath":null,"turnAt":null}
+{"ok":true,"threadId":"mcp:1aca1fd4-aa50-4771-b2d2-9806d5cbc48a","exists":true,"archived":false,"status":"idle","activeRunId":null,"pendingRequestCount":0,"worktreePath":null,"turnAt":null}
+{"ok":true,"threadId":"mcp:b66f7f5d-22ea-42b3-9ad3-c87a081fd626","clientRequestId":"fm-lab-prep","delivery":"started","status":"starting","runId":"run:thread:mcp%3Ab66f7f5d-22ea-42b3-9ad3-c87a081fd626:ordinal:1","messageId":"message:mcp:client%3Ab54dd673-46c9-470d-b2e1-526a74ec07af:thread-send:fm-lab-prep"}
+
+Codex tool output
+Chunk ID: 7482ac
+Wall time: 3.8641 seconds
+Process exited with code 0
+Original token count: 397
+Output:
+Away posture recorded at 2026-12-18T00:01:11Z: hold-for-return only. No phone channel is configured; anything that needs you waits for your return. Your away instructions are recorded verbatim; the away session will carry them out where it can, and anything it is unsure of, or that needs you, waits for your return. Destructive, irreversible, and security-sensitive actions are never pre-authorizable, whatever the words say. Expected return: not given. Spend cap: 4 concurrent workers.
+Away posture (recorded):
+  entered: 2026-12-18T00:01:11Z
+  expected return: not given
+  spend cap: 4 concurrent workers
+  reach: hold-for-return only. No phone channel is configured; anything that needs you waits for your return.
+  your words (verbatim):
+    Hold the synthetic decision
+fm-afk-launch: backend t3code hosts no terminal to launch the daemon in; use start-native with a tracked background tool, or for Codex use prepare-external then run-external in an operator terminal
+Run in a separate operator terminal and keep it open:
+  env FM_HOME={run-worktree}/.fm-validation/fm-lab\ \'primary FM_STATE_OVERRIDE={run-worktree}/.fm-validation/fm-lab\ \'primary/state FM_CONFIG_OVERRIDE={run-worktree}/.fm-validation/fm-lab\ \'primary/config {run-worktree}/bin/fm-afk-launch.sh run-external
+
+
+Prepared lifecycle record
+none	mcp:b66f7f5d-22ea-42b3-9ad3-c87a081fd626	t3code:codex
+
+Settled primary before operator entry
+{"ok":true,"threadId":"mcp:b66f7f5d-22ea-42b3-9ad3-c87a081fd626","exists":true,"archived":false,"status":"completed","activeRunId":null,"pendingRequestCount":0,"worktreePath":null,"turnAt":"2026-12-18T00:01:14.937Z"}
+
+Second run of the same operator command, exit=0
+fm-afk-launch: daemon already running; refreshed away-mode flag
+none	mcp:b66f7f5d-22ea-42b3-9ad3-c87a081fd626	t3code:codex
+57822
+
+Operator shell inherited backend=tmux and incorrect target=mcp:1aca1fd4-aa50-4771-b2d2-9806d5cbc48a. Actual daemon output follows.
+[2026-12-17T19:02:01-0500] daemon starting (pid 57822); target=mcp:b66f7f5d-22ea-42b3-9ad3-c87a081fd626; target_source=FM_SUPERVISOR_TARGET; backend=t3code; backend_source=FM_SUPERVISOR_BACKEND; afk=on; inject_skip='heartbeat'; stale_escalate=240s; batch=1s
+[2026-12-17T19:02:04-0500] wake: check: {run-worktree}/.fm-validation/fm-lab 'primary/state/labwake.check.sh: LAB_EXTERNAL_DIGEST synthetic operator check
+[2026-12-17T19:02:05-0500] escalate: check: {run-worktree}/.fm-validation/fm-lab 'primary/state/labwake.check.sh: LAB_EXTERNAL_DIGEST synthetic operator check -> check: {run-worktree}/.fm-validation/fm-lab 'primary/state/labwake.check.sh: LAB_EXTERNAL_DIGEST synthetic operator check
+
+Primary activity after synthetic check
+[user_message/completed] LAB_AWAY_PREPARE
+[command_execution/completed] $ /bin/zsh -lc "{run-worktree}/bin/fm-afk-launch.sh enter --words 'Hold the synthetic decision' && ({run-worktree}/bin/fm-afk-launch.sh start; [ \""'$?" -eq 1 ]) && FM_STATE_OVERRIDE=state FM_CONFIG_OVERRIDE=config {run-worktree}/bin/fm-afk-launch.sh prepare-external' Away posture recorded at 2026-12-18T00:01:11Z: hold-for-return only. No p
+[assistant_message/completed] Synthetic response
+[checkpoint/completed] [ { "path": "state/.afk", "kind": "modified", "additions": 2, "deletions": 0 }, { "path": "state/.afk-contract", "kind": "modified", "additions": 11, "deletions": 0 }, { "path": "state/.afk-daemon-terminal", "kind": "modified", "additions": 1, "deletions": 0 } ]
+[user_message/completed] ⁣FIRSTMATE_OP: v1 away-supervisor: Supervisor escalate (1 event(s)): check: {run-worktree}/.fm-validation/fm-lab 'primary/state/labwake.check.sh: LAB_EXTERNAL_DIGEST synthetic operator check (pre-read; re-arm not needed — watcher daemon-managed)
+[assistant_message/completed] Synthetic response
+[checkpoint/completed] [ { "path": "state/.afk", "kind": "modified", "additions": 1, "deletions": 1 }, { "path": "state/.afk-launch.lock/pid", "kind": "modified", "additions": 1, "deletions": 0 }, { "path": "state/.afk-launch.lock/pid-identity", "kind": "modified", "additions": 1, "deletions": 0 }, { "path": "state/.afk.pending.uliVF9", "kind": "modified", "additions": 2, "deletions": 0 }, { "path": "state/.fm-meta-index.fwKZ9C", "kind": "modified", "additions": 0, "deletions": 0 }, { "path": "state/.guard-watch
+t3code: status=completed run=none
+
+Decoy activity
+t3code: status=idle run=none
+
+Normal operator stop
+fm-afk-launch: away-posture record archived at {run-worktree}/.fm-validation/fm-lab 'primary/state/afk-contracts/1797552071.afk-contract
+fm-afk-launch: away mode stopped; no daemon terminal was running, .afk cleared, and the posture record archived
+.afk absent
+.afk-contract absent
+.afk-daemon-terminal absent
+.afk-launch.lock absent
+.supervise-daemon.lock absent
+.supervise-daemon.pid absent
+
+T3 primary and decoy after stop
+{"ok":true,"threadId":"mcp:b66f7f5d-22ea-42b3-9ad3-c87a081fd626","exists":true,"archived":false,"status":"completed","activeRunId":null,"pendingRequestCount":0,"worktreePath":null,"turnAt":"2026-12-18T00:02:17.849Z"}
+{"ok":true,"threadId":"mcp:1aca1fd4-aa50-4771-b2d2-9806d5cbc48a","exists":true,"archived":false,"status":"idle","activeRunId":null,"pendingRequestCount":0,"worktreePath":null,"turnAt":null}
+
+Normal foreground launcher exit=0.
+
+Quiet prepare, immediately before archiving the disposable target
+Chunk ID: 1bb329
+Wall time: 0.7636 seconds
+Process exited with code 0
+Original token count: 238
+Output:
+Quiet mode recorded at 2026-12-18T00:02:49Z: you are present, so nothing waits for your return: every action you ask for, a local landing or a merge included, proceeds now under ordinary attended authority, and quiet mode changes only which updates reach this conversation. Only an explicit /quiet off ends it.
+Quiet mode (recorded):
+  entered: 2026-12-18T00:02:49Z
+  holds: none - you are present, so nothing waits for your return: every action you ask for, a local landing or a merge included, proceeds now under ordinary attended authority, and quiet mode changes only which updates reach this conversation.
+  your words: (none)
+Run in a separate operator terminal and keep it open:
+  env FM_HOME={run-worktree}/.fm-validation/fm-lab\ \'primary {run-worktree}/bin/fm-afk-launch.sh run-external
+
+quiet
+1797552170
+none	mcp:b66f7f5d-22ea-42b3-9ad3-c87a081fd626	t3code:codex
+{"ok":true,"threadId":"mcp:b66f7f5d-22ea-42b3-9ad3-c87a081fd626","closed":true,"archived":true,"activeRunId":null,"status":"completed"}
+
+Run the quiet operator command after archiving its target
+fm-afk-launch: reconciling leaked daemon terminal none:mcp:b66f7f5d-22ea-42b3-9ad3-c87a081fd626
+afk: starting supervise daemon in foreground; keep this command as a tracked background session
+error: supervisor target 'mcp:b66f7f5d-22ea-42b3-9ad3-c87a081fd626' does not resolve to a t3code pane; set FM_SUPERVISOR_TARGET
+fm-afk-launch: the quiet daemon did not start; ending quiet mode so its record does not outlive it
+fm-afk-launch: away-posture record archived at {run-worktree}/.fm-validation/fm-lab 'primary/state/afk-contracts/1797552169.afk-contract
+fm-afk-launch: away mode stopped; no daemon terminal was running, .afk cleared, and the posture record archived
+exit=1
+.afk absent
+.afk-contract absent
+.afk-daemon-terminal absent
+.afk-launch.lock absent
+.supervise-daemon.lock absent
+.supervise-daemon.pid absent
+
+Observed a live launcher lock with no daemon PID. Calling stop during startup.
+fm-afk-launch: away-posture record archived at {run-worktree}/.fm-validation/fm-lab 'primary/state/afk-contracts/1797552202.afk-contract
+fm-afk-launch: away mode stopped; no daemon terminal was running, .afk cleared, and the posture record archived
+Stop exit=0, concurrent foreground launcher exit=0
+.afk absent
+.afk-contract absent
+.afk-daemon-terminal absent
+.afk-launch.lock absent
+.supervise-daemon.lock absent
+.supervise-daemon.pid absent
+[2026-12-17T19:03:37-0500] daemon starting (pid 68711); target=mcp:1aca1fd4-aa50-4771-b2d2-9806d5cbc48a; target_source=FM_SUPERVISOR_TARGET; backend=t3code; backend_source=FM_SUPERVISOR_BACKEND; afk=on; inject_skip='heartbeat'; stale_escalate=240s; batch=90s
+[2026-12-17T19:03:37-0500] daemon shutting down
+{"ok":true,"threadId":"mcp:1aca1fd4-aa50-4771-b2d2-9806d5cbc48a","exists":true,"archived":false,"status":"completed","activeRunId":null,"pendingRequestCount":0,"worktreePath":null,"turnAt":"2026-12-18T00:03:24.078Z"}
+
+Disposable T3 teardown archives the remaining test thread.
+{"ok":true,"threadId":"mcp:1aca1fd4-aa50-4771-b2d2-9806d5cbc48a","closed":true,"archived":true,"activeRunId":null,"status":"completed"}
